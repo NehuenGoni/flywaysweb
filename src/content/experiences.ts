@@ -66,17 +66,13 @@ const experienceData: Experience[] = [
     heroHeadline: "Argentina Big Game",
     heroSubhead: "Red stag, buffalo, and the wild country of Argentina.",
     cardSummary:
-      "Red stag, water buffalo and more across Córdoba's mountains and valleys — organized to the FlyWays standard.",
+      "Red stag, water buffalo, blackbuck and more across Córdoba's mountains and La Pampa's wild plains — organized to the FlyWays standard.",
     intro: [
-      "Argentina offers some of the most accessible world-class big game in the Southern Hemisphere — red stag during the roar, water buffalo, blackbuck and boar — across free-range and estate settings in the Córdoba hills.",
+      "Argentina offers some of the most accessible world-class big game in the Southern Hemisphere — red stag during the roar, water buffalo, blackbuck, axis deer and boar — across free-range and estate settings in the Córdoba hills and the wild plains of La Pampa.",
     ],
-    // TODO(client): the document also lists "La Pampa, Patagonia" under Big
-    // Game with a note about needing photos, but no property name or copy.
-    // Not modeled as a Lodge yet — confirm whether this is a third lodge or
-    // a region to fold into the copy above before adding it.
     offering: {
       kind: "lodges",
-      lodgeSlugs: ["mountain-lodge"],
+      lodgeSlugs: ["mountain-lodge", "estancia-la-pampa"],
     },
   },
   {

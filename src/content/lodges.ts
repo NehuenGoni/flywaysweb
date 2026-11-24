@@ -255,6 +255,81 @@ const lodgeData: Lodge[] = [
       },
     ],
   },
+  // TODO(client): fotos de estancia-la-pampa (hero + the-lodging / the-hunting /
+  // the-service). Cuando lleguen: subirlas a Blob, indexarlas en media-index.ts
+  // y agregar la entrada "estancia-la-pampa" en lodgePhotos (media.ts).
+  // TODO(client): confirmar subhead/resumen (redactados por nosotros), tarifas,
+  // temporadas (el texto original trae "March–November" y "March 1–August 10"),
+  // y "3 assigned bathrooms" por habitación (¿error?).
+  {
+    slug: "estancia-la-pampa",
+    status: "complete",
+    name: "Estancia La Pampa",
+    location: "La Pampa",
+    species: ["Black-Buck Antelope", "Russian Boar", "Red Stag", "Axis Deer", "Pampa Fox"],
+    capacity: "6 bedrooms",
+    heroSubhead: "Wild, free-range big game on a 50,000-acre working ranch in La Pampa",
+    cardSummary:
+      "A remote 50,000-acre working ranch in southeastern La Pampa — free-range black-buck, axis deer, Russian boar and red stag, hunted all year.",
+    intro: [
+      "Estancia La Pampa is our latest addition to our crown of hunting destinations, and a very unusual one. Located in the southeastern part of La Pampa Province, it bears some singularly special features. Its landscape is unique to this area and so is its wildlife. The vegetation will somehow remind you of the African bush, as will its endless rolling hills. It feels remote, maybe due to the fact that you'll see nobody anywhere near; a more accurate term might be \"isolation\". It's like you truly are in the middle of nowhere, surrounded by profuse wildlife and with nobody around. The area is compelling, it is wild, it has a very special karma, and you'll surely feel it.",
+      "As you approach the estancia, you'll start seeing an abundance of wildlife. This includes herds of black-buck antelope that roam freely, wild Russian boar, red stag, axis deer, Pampa foxes, vizcacha, Patagonian hares (mara), European hares, armadillos, ostrich-like rheas, various species of perdiz/partridge (in abundance), pigeons, doves, parrots, parakeets, all kinds of hawks, birds of prey, and more. The area is known for its great variety of bird species.",
+    ],
+    sections: [
+      {
+        heading: "The Lodging",
+        body: [
+          "Estancia La Pampa is a classic 50,000-acre working ranch, an immense property. Being the only ranch of its size in the area, its vastness, geography, topography and vegetation provide a perfect habitat and a unique refuge for the diverse wildlife that thrives here. This is why the wildlife is so abundant and varied — there is no other place in the entire area quite like it.",
+          "The lodge is a classic Argentine estancia house offering 6 comfortable rooms, with spacious living and dining areas and international cuisine.",
+        ],
+      },
+      {
+        heading: "The Hunting",
+        body: [
+          "On the big game front, you have the opportunity to hunt real free-range, fair-chase, trophy red stag during the stag hunting season, March and April. The other truly incredible attraction is the profuse population of high-quality, 100% wild black-buck antelope, which you can hunt free-range every day, all year. Besides this, you can also hunt real free-range, high-quality, 100% wild axis deer and Russian boar every day, all year. In this respect there is no other place like it. Estancia La Pampa is not an enclosure — this is true hunting.",
+          "On the bird shooting front, you have the opportunity to hunt various species of perdiz/partridge over dogs like nowhere else in Argentina, with great pigeon shooting over decoys and doves too. Programs can be big game, bird shooting, or a combination of both.",
+          "Better still, Estancia Santa Rita (ducks) is an approximate 3-hour drive away, and combinations with both lodges can easily be arranged during the same trip.",
+        ],
+      },
+      {
+        heading: "The Service",
+        body: [
+          "With extensive knowledge of the local terrain and wildlife, our guides and staff provide invaluable insight and assistance to ensure your hunting excursions are both thrilling and successful. Whether it's arranging equipment, coordinating logistics, or sharing their expertise on tracking techniques, our staff's dedication to enhancing your hunting adventure is evident at every turn.",
+        ],
+      },
+      {
+        heading: "Access",
+        body: [
+          "Getting to Estancia La Pampa is easy. The ranch is located approximately 450 miles southwest of Buenos Aires. Our hunting season runs from March to November, with the exception of the mixed bag program for perdiz/partridge, pigeon, dove, black-buck and Russian boar, which is available from May 1st through July 31st.",
+        ],
+        bullets: [
+          "Charter flight to Jacinto Aráuz airport, followed by a 45-minute ground transfer to the lodge",
+          "Domestic flight to Bahía Blanca or Santa Rosa, followed by a 2-hour ground transfer to the lodge",
+          "Easiest route: a 1-hour flight from Buenos Aires to Bahía Blanca, then a 2-hour transfer in private 4x4 vehicles",
+          "Private charters are available and quoted upon request",
+        ],
+      },
+      {
+        heading: "Sample Itinerary",
+        body: [
+          "Day 1 — Arrival at Ezeiza International Airport in Buenos Aires. After clearing customs, transfer to the domestic airport (about 1 hour; we can help with ground transportation on request) for the flight to Bahía Blanca. From there we transfer you to the estancia (about 2 hours). Afternoon tour of the ranch and property. After an early dinner, depart on a night hunt for Russian boar. Dinner, drinks and overnight accommodations at the ranch house.",
+          "Hunting day — Russian boar, black-buck, red stag, perdiz/partridge and pigeon hunting, at the guest's discretion. Dinner, drinks and overnight accommodations at the ranch house.",
+          "Departure — Morning hunt, then return to the lodge for lunch and packing. After lunch, transfer to Bahía Blanca Airport for the return flight to Buenos Aires, where a FlyWays representative will arrange transportation to Ezeiza International Airport or your hotel.",
+        ],
+      },
+    ],
+    rates: {
+      kind: "onRequest",
+      seasonLabel: "Season 2026–27",
+      body: [
+        "Our rates vary according to travel dates, group size, lodge selection, and the activities included in your program. Contact our team for a personalized itinerary and quote.",
+        "Packages include accommodations, all meals and beverages, professional guides, chef service, daily laundry, Wi-Fi, ground transfers, and 24/7 assistance from your FlyWays travel specialist.",
+        "Additional costs may include shotgun shells, gun rental, hunting permits, field transportation, trophy fees, and discretionary gratuities.",
+      ],
+      extras: RATE_EXTRAS,
+      payment: PAYMENT_TERMS,
+    },
+  },
 ];
 
 export const lodges: Lodge[] = lodgeData.map(withLodgeMedia);
