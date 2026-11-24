@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
@@ -38,6 +38,7 @@ export function LeadForm({
   dense = false,
   businessUnit,
   experience,
+  onSuccess,
 }: {
   tone?: Tone;
   variant?: "compact" | "full" | "newsletter";
@@ -45,13 +46,20 @@ export function LeadForm({
   dense?: boolean;
   businessUnit?: BusinessUnit;
   experience?: string;
+  /** Newsletter variant only: called a few seconds after the success message shows. */
+  onSuccess?: () => void;
 }) {
-  if (variant === "newsletter") return <NewsletterForm tone={tone} dense={dense} />;
+  if (variant === "newsletter") {
+    return <NewsletterForm tone={tone} dense={dense} onSuccess={onSuccess} />;
+  }
   if (variant === "compact") {
     return <CompactForm tone={tone} dense={dense} businessUnit={businessUnit} experience={experience} />;
   }
   return <FullForm tone={tone} businessUnit={businessUnit} experience={experience} />;
 }
+
+/** How long the newsletter success message stays up before onSuccess fires. */
+const SUCCESS_AUTOCLOSE_MS = 3000;
 
 async function postLead(payload: unknown) {
   const res = await fetch("/api/lead", {
@@ -277,9 +285,23 @@ function CompactForm({
 /* --------------------------------------------------------------- newsletter */
 
 /** "Join the FlyWays Community" — First/Last/Email, SUBSCRIBE. Top-of-funnel. */
-function NewsletterForm({ tone, dense = false }: { tone: Tone; dense?: boolean }) {
+function NewsletterForm({
+  tone,
+  dense = false,
+  onSuccess,
+}: {
+  tone: Tone;
+  dense?: boolean;
+  onSuccess?: () => void;
+}) {
   const pathname = usePathname();
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!submitted || !onSuccess) return;
+    const timer = setTimeout(onSuccess, SUCCESS_AUTOCLOSE_MS);
+    return () => clearTimeout(timer);
+  }, [submitted, onSuccess]);
   const {
     register,
     handleSubmit,

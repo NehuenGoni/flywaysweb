@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LeadForm } from "@/components/contact/LeadForm";
 
@@ -18,6 +18,7 @@ const DELAY_MS = 5000;
  */
 export function LeadPopup() {
   const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -89,7 +90,7 @@ export function LeadPopup() {
             </p>
 
             <div className="mt-5">
-              <LeadForm tone="light" variant="newsletter" dense />
+              <LeadForm tone="light" variant="newsletter" dense onSuccess={close} />
             </div>
           </motion.div>
         </motion.div>
