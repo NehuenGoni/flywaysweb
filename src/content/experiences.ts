@@ -61,18 +61,18 @@ const experienceData: Experience[] = [
     title: "Argentina Big Game",
     metaTitle: "Argentina Big Game Hunting | FlyWays",
     metaDescription:
-      "Free-range and estate big game hunting in Argentina with FlyWays — red stag, water buffalo and more, organized to the same standard as our renowned wingshooting.",
+      "Free-range and estate big game hunting in Argentina with FlyWays — red stag, water buffalo, blackbuck and more across Córdoba, La Pampa and Patagonia, organized to the same standard as our renowned wingshooting.",
     icon: "deer",
     heroHeadline: "Argentina Big Game",
     heroSubhead: "Red stag, buffalo, and the wild country of Argentina.",
     cardSummary:
-      "Red stag, water buffalo, blackbuck and more across Córdoba's mountains and La Pampa's wild plains — organized to the FlyWays standard.",
+      "Red stag, water buffalo, blackbuck and more across Córdoba, La Pampa and Patagonia — organized to the FlyWays standard.",
     intro: [
-      "Argentina offers some of the most accessible world-class big game in the Southern Hemisphere — red stag during the roar, water buffalo, blackbuck, axis deer and boar — across free-range and estate settings in the Córdoba hills and the wild plains of La Pampa.",
+      "Argentina offers some of the most accessible world-class big game in the Southern Hemisphere — red stag during the roar, water buffalo, blackbuck, axis deer and boar — across free-range and estate settings in the Córdoba hills, the wild plains of La Pampa and the Andes foothills of Patagonia.",
     ],
     offering: {
       kind: "lodges",
-      lodgeSlugs: ["mountain-lodge", "estancia-la-pampa"],
+      lodgeSlugs: ["mountain-lodge", "estancia-la-pampa", "river-bend-patagonia"],
     },
   },
   {

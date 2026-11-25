@@ -9,7 +9,7 @@ import { lodgeGroups } from "@/content/index";
 export const metadata: Metadata = {
   title: "The Lodges",
   description:
-    "Every FlyWays lodge, grouped by experience: dove hunting in Córdoba, mixed bag in Buenos Aires, big game in the Córdoba hills and La Pampa.",
+    "Every FlyWays lodge, grouped by experience: dove hunting in Córdoba, mixed bag in Buenos Aires, big game in Córdoba, La Pampa and Patagonia.",
 };
 
 export default function LodgesPage() {

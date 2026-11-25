@@ -58,6 +58,22 @@ export function RatesTable({
         </div>
       )}
 
+      {rates.feeGroups?.map((group) => (
+        <div key={group.title} className="border-t border-paper/10 px-7 py-6">
+          <div className="font-display text-xs uppercase tracking-[0.18em] text-paper/55">
+            {group.title}
+          </div>
+          <dl className="mt-3 space-y-1.5">
+            {group.rows.map((row) => (
+              <div key={row.label} className="flex justify-between gap-4 text-sm text-paper/75">
+                <dt>{row.label}</dt>
+                <dd className="shrink-0 text-right text-paper">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+
       {rates.occupancyNote && (
         <p className="px-7 pt-4 text-xs uppercase tracking-[0.14em] text-paper/55">
           {rates.occupancyNote}
@@ -81,7 +97,12 @@ export function RatesTable({
       )}
 
       {(rates.included?.length || rates.notIncluded?.length) && (
-        <div className="grid gap-6 px-7 py-6 sm:grid-cols-2">
+        <div
+          className={cn(
+            "grid gap-6 border-t border-paper/10 px-7 py-6",
+            Boolean(rates.included?.length && rates.notIncluded?.length) && "sm:grid-cols-2",
+          )}
+        >
           {rates.included && <RateList title="What's included" items={rates.included} />}
           {rates.notIncluded && <RateList title="Not included" items={rates.notIncluded} muted />}
         </div>

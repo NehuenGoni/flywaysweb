@@ -83,6 +83,8 @@ export interface RateRow {
 
 interface RatesBase {
   seasonLabel: string;
+  /** Secondary titled price tables, e.g. "Trophy fees" on big game lodges. */
+  feeGroups?: { title: string; rows: RateRow[] }[];
   /** Accessory costs with a price: shells, license, rental, transfer. */
   extras?: RateRow[];
   included?: string[];
@@ -126,6 +128,8 @@ export interface Lodge {
   intro: string[];
   /** The Lodging / The Shooting|The Hunting / The Service, in render order. */
   sections: ProseSection[];
+  /** Activity cards shown after the intro (e.g. "A True Patagonian Experience"). */
+  activities?: ActivityGroup;
   amenities?: string[];
   amenitiesNote?: string[];
   recognition?: { orvis: boolean; beretta: boolean };

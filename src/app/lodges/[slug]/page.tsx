@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ScheduleCallButton } from "@/components/ui/ScheduleCallButton";
 import { ProseFeature } from "@/components/sections/ProseFeature";
 import { Gallery } from "@/components/media/Gallery";
+import { ActivityGrid } from "@/components/experience/ActivityGrid";
 import { RatesTable } from "@/components/lodge/RatesTable";
 import { WhenToComeTable } from "@/components/experience/WhenToComeTable";
 import { Recognition } from "@/components/lodge/Recognition";
@@ -112,6 +113,13 @@ export default async function LodgePage({
           <Prose paragraphs={lodge.intro} size="lg" className="max-w-3xl" />
         </Reveal>
       </Section>
+
+      {/* Activities (e.g. "A True Patagonian Experience") */}
+      {lodge.activities && (
+        <Section tone="paperDim">
+          <ActivityGrid group={lodge.activities} />
+        </Section>
+      )}
 
       {/* The Lodging / The Shooting|Hunting / The Service, in order, zig-zagging */}
       {lodge.sections.map((section, i) => (

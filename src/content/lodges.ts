@@ -330,6 +330,140 @@ const lodgeData: Lodge[] = [
       payment: PAYMENT_TERMS,
     },
   },
+  // TODO(client): fotos de river-bend-patagonia (hero + secciones). Falta
+  // también: descripción de la casa (The Lodging: habitaciones/capacidad),
+  // The Service, temporadas (stag/quail/trout), condiciones de pago, y
+  // confirmar especies (la ficha solo dice Red Stag) y ubicación exacta.
+  {
+    slug: "river-bend-patagonia",
+    status: "complete",
+    name: "River Bend Patagonia",
+    location: "Chimehuin River Valley · Patagonia",
+    species: ["Red Stag", "Russian Boar", "California Quail"],
+    heroSubhead: "Cast & blast in the Andes foothills: red stag, wild quail and trout",
+    cardSummary:
+      "Our newest cast & blast program — 80,000 acres in Patagonia's Chimehuin River Valley for red stag, wild quail over dogs and trout.",
+    intro: [
+      "Set in the spectacular landscapes of Argentine Patagonia, River Bend Patagonia offers an immersive outdoor experience in the heart of the Andes foothills.",
+      "Surrounded by open terrain and the natural beauty of the Chimehuin River Valley, the lodge provides access to approximately 80,000 acres of hunting grounds. Here, days are spent exploring the wilderness, pursuing red stag, and discovering the region's diverse outdoor opportunities.",
+      "Back at the lodge, guests can unwind, share stories from the field, and enjoy the warmth and tranquility that make Patagonia such a memorable destination.",
+    ],
+    activities: {
+      heading: "A True Patagonian Experience",
+      intro:
+        "Every stay offers the opportunity to connect with Patagonia through its wildlife, landscapes, and outdoor traditions.",
+      items: [
+        {
+          slug: "red-stag-hunting",
+          status: "complete",
+          name: "Red Stag Hunting",
+          body: ["Experience the challenge of spot-and-stalk hunting across expansive Patagonian terrain."],
+        },
+        {
+          slug: "wild-california-quail",
+          status: "complete",
+          name: "Wild California Quail",
+          body: ["Upland bird hunting over trained dogs for fast, unpredictable wild birds."],
+        },
+        {
+          slug: "trout-fishing",
+          status: "complete",
+          name: "Trout Fishing",
+          body: ["Explore local waters in pursuit of rainbow and brown trout."],
+        },
+        {
+          slug: "patagonian-landscapes",
+          status: "complete",
+          name: "Patagonian Landscapes",
+          body: ["Discover the region's distinctive scenery, from open hunting grounds to the river valley."],
+        },
+        {
+          slug: "evenings-by-the-fire",
+          status: "complete",
+          name: "Evenings by the Fire",
+          body: ["Relax around the firepit after a day outdoors."],
+        },
+        {
+          slug: "personalized-guiding",
+          status: "complete",
+          name: "Personalized Guiding",
+          body: ["Guided experiences tailored to the activities planned for your stay."],
+        },
+      ],
+    },
+    sections: [
+      {
+        eyebrow: "Wild terrain. Exceptional opportunities.",
+        heading: "The Hunting",
+        body: [
+          "River Bend Patagonia is our newest cast & blast program. The lodge offers access to an extensive hunting area where the Patagonian landscape is an essential part of the adventure.",
+          "Whether your focus is big game hunting or combining different outdoor pursuits, Patagonia offers a setting that makes every day in the field distinctive.",
+        ],
+        bullets: [
+          "Approximately 80,000 acres of hunting grounds",
+          "Red stag hunting opportunities",
+          "Spot-and-stalk hunting across varied terrain",
+          "Quail hunting over dogs",
+          "Additional opportunities for trout fishing",
+        ],
+      },
+      // TODO(client): sección "Wild Patagonia Quail" quitada hasta confirmar con
+      // el cliente. Para volver a agregarla, va acá (eyebrow "Upland birds"):
+      //  - "California quail were first introduced to the Traful Valley more than 50 years ago, when six breeding pairs were released into the area. Thanks to the mild climate and limited number of natural predators, the population grew rapidly, and wild quail gradually expanded across Northern and Central Patagonia, spreading nearly 600 miles north and south."
+      //  - "While quail are plentiful throughout the region, they favor specific types of habitat, making access to extensive leased hunting grounds essential. Finding the best coveys also requires experienced guides who understand the terrain and well-trained dogs capable of locating birds in the right cover."
+      //  - "Wild Patagonia quail offer a truly demanding hunt. Fast, resilient and unpredictable in flight, they challenge even experienced wingshooters with their speed and erratic flight patterns. For hunters seeking an authentic wild-bird adventure, our quail program delivers an exceptional and memorable experience in the heart of Patagonia."
+      {
+        eyebrow: "A convenient gateway to Patagonia",
+        heading: "Access",
+        body: [
+          "River Bend Patagonia is reached through Chapelco Airport, with daily connections from Buenos Aires and a short drive to the lodge.",
+        ],
+        bullets: [
+          "Arrival airport: Chapelco Airport (CPC)",
+          "Transfer to the lodge: approximately 30 minutes by road",
+          "Flights: daily connections from Buenos Aires",
+          "Meet-and-greet service and help coordinating domestic and international transfers",
+        ],
+        note: "Optional excursions to Bariloche and San Martín de los Andes, two destinations known for their remarkable Patagonian scenery.",
+      },
+    ],
+    rates: {
+      kind: "published",
+      seasonLabel: "Season 2026–27",
+      rows: [
+        { label: "Hunter — 1x1 guiding", value: "USD 790 per day", emphasis: true },
+        { label: "Non-hunter", value: "USD 490 per day", emphasis: true },
+      ],
+      feeGroups: [
+        {
+          title: "Trophy fees",
+          rows: [
+            { label: "Red Stag", value: "USD 7,000 + USD 500 tag" },
+            { label: "Russian Boar", value: "USD 1,200 + USD 500 tag" },
+            { label: "Management Stag", value: "USD 3,000" },
+          ],
+        },
+      ],
+      included: [
+        "Transfers to and from Chapelco Airport",
+        "Meals and beverages, including wine and spirits",
+        "Transportation during hunting activities with a licensed guide",
+        "Daily firearm cleaning",
+        "Wi-Fi and laundry service",
+        "Trophy skinning and preparation",
+        "Shipment to a taxidermist in Buenos Aires for the final export process",
+      ],
+      extras: [
+        { label: "Rifle rental, including ammunition", value: "USD 50 / day" },
+        { label: "Shotgun rental", value: "USD 100 / day" },
+        { label: "Shotgun ammunition", value: "USD 22.50 / box" },
+        { label: "Trout fishing", value: "USD 300 / angler / day" },
+        { label: "Quail hunting", value: "USD 300 / hunter / day" },
+        { label: "Hunting license", value: "USD 65 / hunter / day" },
+        { label: "Gratuities for guides and staff", value: "At your discretion" },
+      ],
+    },
+  },
 ];
 
 export const lodges: Lodge[] = lodgeData.map(withLodgeMedia);
