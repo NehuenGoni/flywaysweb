@@ -25,14 +25,14 @@ export default function PlanYourTripPage() {
     <>
       <PageHero
         eyebrow="Plan your trip"
-        title="Three questions, and you're most of the way there"
+        title="THREE QUESTIONS AND YOU’LL BE ON YOUR WAY"
         subhead="When should you come, which lodge fits you, and how do you get here? Work through these — then schedule a call and we'll handle the rest."
       />
 
       {/* 1 — When should I come */}
       <Section tone="paper" id="when">
         <Reveal>
-          <Eyebrow>01 — When should I come?</Eyebrow>
+          <Eyebrow size="lg">01 — When should I come?</Eyebrow>
           <h2 className="font-display mt-3 max-w-2xl text-3xl sm:text-4xl">
             High season runs all year
           </h2>
@@ -63,7 +63,7 @@ export default function PlanYourTripPage() {
       {/* 2 — Which lodge fits me */}
       <Section tone="paperDim" id="lodge">
         <Reveal>
-          <Eyebrow>02 — Which lodge fits me?</Eyebrow>
+          <Eyebrow size="lg">02 — Which lodge fits me?</Eyebrow>
           <h2 className="font-display mt-3 max-w-2xl text-3xl sm:text-4xl">
             Same standard, different setting
           </h2>
@@ -85,7 +85,7 @@ export default function PlanYourTripPage() {
       {/* 3 — How do I get there */}
       <Section tone="teal" id="getting-here">
         <Reveal>
-          <Eyebrow className="text-sky">03 — How do I get there?</Eyebrow>
+          <Eyebrow size="lg" className="text-sky">03 — How do I get there?</Eyebrow>
           <h2 className="font-display mt-3 max-w-2xl text-3xl sm:text-4xl">
             Easier than you&apos;d think
           </h2>

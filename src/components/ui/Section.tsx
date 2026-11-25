@@ -43,15 +43,21 @@ export function Section({
 /** Small tracked-out label that sits above a heading. */
 export function Eyebrow({
   className,
+  size = "sm",
   children,
 }: {
   className?: string;
+  /** "lg": a larger label for numbered steps (e.g. Plan Your Trip's 01/02/03). */
+  size?: "sm" | "lg";
   children: React.ReactNode;
 }) {
   return (
     <p
       className={cn(
-        "font-display text-xs uppercase tracking-[0.28em] text-olive",
+        "font-display uppercase text-olive",
+        size === "lg"
+          ? "text-base tracking-[0.2em] sm:text-lg"
+          : "text-xs tracking-[0.28em]",
         className,
       )}
     >
