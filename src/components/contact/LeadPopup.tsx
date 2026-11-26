@@ -77,7 +77,7 @@ export function LeadPopup() {
             </button>
 
             <div className="font-display text-xs uppercase tracking-[0.2em] text-olive">
-              Join the FlyWays Community
+              Newsletter
             </div>
             <h2 id="newsletter-popup-heading" className="font-display mt-1.5 text-xl">
               Join the FlyWays Community
