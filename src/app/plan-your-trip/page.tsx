@@ -101,7 +101,7 @@ export default function PlanYourTripPage() {
 
       <LeadSection
         heading="Ready when you are"
-        body="Tell us your rough dates and group size, and we'll put together a plan — or schedule a call to talk it through."
+        body="Tell us your dates, group size, and we'll put together a plan — or schedule a call to talk it through."
       />
     </>
   );
