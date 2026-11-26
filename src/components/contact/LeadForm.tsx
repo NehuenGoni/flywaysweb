@@ -606,6 +606,7 @@ function FullForm({
             <div className="sm:col-span-2">
               <Field
                 label="Message / Tell us more"
+                required={false}
                 error={errors.message?.message}
                 labelCls={labelCls}
                 errorCls={errorCls}
@@ -685,22 +686,39 @@ function FullForm({
 
 /* ------------------------------------------------------------------ shared */
 
+/**
+ * Labeled form field. Fields are required by default (they mirror the zod
+ * schemas in src/lib/lead.ts) and show an asterisk; pass `required={false}`
+ * for the optional ones (e.g. Message).
+ */
 function Field({
   label,
   error,
   labelCls,
   errorCls,
+  required = true,
   children,
 }: {
   label: string;
   error?: string;
   labelCls: string;
   errorCls: string;
+  required?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <label className="block">
-      <span className={labelCls}>{label}</span>
+      <span className={labelCls}>
+        {label}
+        {required && (
+          <>
+            <span aria-hidden className="ml-0.5">
+              *
+            </span>
+            <span className="sr-only"> (required)</span>
+          </>
+        )}
+      </span>
       {children}
       {error && <span className={cn("mt-1.5 block text-xs", errorCls)}>{error}</span>}
     </label>
