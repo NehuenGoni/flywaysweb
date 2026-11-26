@@ -9,6 +9,9 @@ import { ScheduleCallButton } from "@/components/ui/ScheduleCallButton";
 import { ProseFeature } from "@/components/sections/ProseFeature";
 import { Gallery } from "@/components/media/Gallery";
 import { ActivityGrid } from "@/components/experience/ActivityGrid";
+import { FeaturedVideo } from "@/components/media/FeaturedVideo";
+import { videoForLodge } from "@/content/videos";
+import { withVimeoMeta } from "@/lib/vimeo";
 import { RatesTable } from "@/components/lodge/RatesTable";
 import { WhenToComeTable } from "@/components/experience/WhenToComeTable";
 import { Recognition } from "@/components/lodge/Recognition";
@@ -55,6 +58,8 @@ export default async function LodgePage({
   const icon = experience?.icon ?? "dove";
   const mediaTone = toneByIcon[icon];
   const businessUnit = businessUnitForExperienceIcon(icon);
+  const video = videoForLodge(lodge.slug);
+  const lodgeVideo = video ? await withVimeoMeta(video) : undefined;
 
   return (
     <>
@@ -133,6 +138,16 @@ export default async function LodgePage({
           />
         </Section>
       ))}
+
+      {/* Lodge video (Vimeo) */}
+      {lodgeVideo && (
+        <Section tone={lodge.sections.length % 2 === 0 ? "paperDim" : "paper"}>
+          <FeaturedVideo
+            video={lodgeVideo}
+            blurb={`The lodge, the fields and the hunt at ${lodge.name}.`}
+          />
+        </Section>
+      )}
 
       {/* Gallery */}
       {lodge.gallery && lodge.gallery.length > 0 && (

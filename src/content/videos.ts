@@ -14,6 +14,8 @@ export interface Video {
   experienceSlug?: string;
   /** Video destacado de su experiencia: se muestra en /experiences/[slug]. */
   featured?: boolean;
+  /** Si muestra un lodge puntual, también se ve en /lodges/[slug]. */
+  lodgeSlug?: string;
 }
 
 /** El video principal de FlyWays: va primero y en grande en /gallery/video. */
@@ -40,6 +42,7 @@ export const videos: Video[] = [
     title: "Estancia del Monte — Mixed Bag in Buenos Aires",
     experienceSlug: "mixed-bag",
     featured: true,
+    lodgeSlug: "estancia-del-monte",
   },
   {
     vimeoId: "1088144006",
@@ -72,4 +75,8 @@ export const videos: Video[] = [
 
 export function featuredVideoFor(experienceSlug: string): Video | undefined {
   return videos.find((v) => v.featured && v.experienceSlug === experienceSlug);
+}
+
+export function videoForLodge(lodgeSlug: string): Video | undefined {
+  return videos.find((v) => v.lodgeSlug === lodgeSlug);
 }

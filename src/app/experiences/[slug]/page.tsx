@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
-import { Section, Eyebrow } from "@/components/ui/Section";
-import { ButtonLink } from "@/components/ui/Button";
-import { VimeoEmbed } from "@/components/media/VimeoEmbed";
+import { Section } from "@/components/ui/Section";
+import { FeaturedVideo } from "@/components/media/FeaturedVideo";
 import { featuredVideoFor } from "@/content/videos";
 import { withVimeoMeta } from "@/lib/vimeo";
 import { Prose } from "@/components/ui/Prose";
@@ -148,21 +147,10 @@ export default async function ExperiencePage({
       {/* Featured video (Vimeo), right before the lodges/programs */}
       {featuredVideo && (
         <Section tone="paperDim">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <Reveal>
-              <Eyebrow>On video</Eyebrow>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl">{featuredVideo.title}</h2>
-              <p className="mt-4 text-ink/70">
-                See {experience.navLabel.toLowerCase()} with FlyWays, straight from the field.
-              </p>
-              <ButtonLink href="/gallery/video" variant="outline" className="mt-6">
-                More videos
-              </ButtonLink>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <VimeoEmbed video={featuredVideo} sizes="(min-width: 1024px) 60vw, 100vw" />
-            </Reveal>
-          </div>
+          <FeaturedVideo
+            video={featuredVideo}
+            blurb={`See ${experience.navLabel.toLowerCase()} with FlyWays, straight from the field.`}
+          />
         </Section>
       )}
 
