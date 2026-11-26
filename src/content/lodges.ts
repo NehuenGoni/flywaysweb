@@ -14,10 +14,10 @@ const lodgeData: Lodge[] = [
     name: "Estancia Los Chañares",
     location: "Northern Córdoba",
     species: ["Dove"],
-    capacity: "9 bedrooms · Up to 10 hunters",
+    capacity: "9 bedrooms · Books privately for groups of 10+",
     heroSubhead: "5 Star accommodations with unbeatable dove hunting",
     cardSummary:
-      "The flagship. Nine rooms in the rolling hills of northern Córdoba — the reference point for premium dove hunting in Argentina for over twenty years.",
+      "Our flagship lodge, embedded in the rolling hills of northern Córdoba — the reference point for premium dove hunting in Argentina for over twenty years.",
     intro: [
       "Since its founding in 2000, Estancia Los Chañares has stood as the place to shoot doves in the world. It was the first international venue to affiliate with Beretta — a distinction earned, not given. In 2015, Orvis endorsed the lodge, a name that opens doors across the world of wingshooting. And on Trip Advisor, where reputations are made by hunters themselves, Estancia Los Chañares has stayed among the very best, year after year.",
     ],
