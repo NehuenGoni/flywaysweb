@@ -22,7 +22,7 @@ const experienceData: Experience[] = [
     heroSubhead: "The shot that started it all. Still the best place on earth to take it.",
     cardSummary:
       "Endless eared doves over the hills of north-central Córdoba — the high-volume shooting that defines Argentina.",
-    priceFrom: "From $760 / day",
+    priceFrom: "From $760 / night",
     intro: [
       "The eared dove of Argentina is a different animal than anything you've shot at home. Faster, more unpredictable, arriving in waves that don't stop — it's the kind of shooting that resets your expectations of what a hunting day can be. And Córdoba, in the rolling hills of north-central Argentina, is where the world comes to experience it.",
       "Flyways has been operating in these fields for over two decades. Not managing from a distance — running it. Every season, every field rotation, every detail of how a day unfolds. That's the difference between a company that sells a hunt and one that has spent twenty years perfecting it.",

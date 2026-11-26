@@ -224,7 +224,7 @@ export default async function LodgePage({
               {lodge.rates.dailyIncludes && lodge.rates.dailyIncludes.length > 0 && (
                 <div className="mt-8">
                   <p className="font-display text-xs uppercase tracking-[0.22em] text-sky">
-                    All of our daily rates include
+                    All of our nightly rates include
                   </p>
                   <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm text-paper/80 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     {lodge.rates.dailyIncludes.map((item) => (

@@ -98,13 +98,13 @@ const lodgeData: Lodge[] = [
       kind: "published",
       seasonLabel: "Season 2026–27",
       rows: [
-        { label: "Summer Season", value: "$890 per day", emphasis: true, seasonId: "summer" },
-        { label: "Regular Season", value: "$760 per day", emphasis: true, seasonId: "regular" },
-        { label: "Son/Daughter under 25", value: "$500 per day" },
-        { label: "Non-Hunter", value: "$445 per day" },
+        { label: "Summer Season", value: "$890 per night", emphasis: true, seasonId: "summer" },
+        { label: "Regular Season", value: "$760 per night", emphasis: true, seasonId: "regular" },
+        { label: "Son/Daughter under 25", value: "$500 per night" },
+        { label: "Non-Hunter", value: "$445 per night" },
         { label: "Private Room Surcharge", value: "+$100 per night" },
         { label: "Number of Double Rooms", value: "9" },
-        { label: "Clients to Book Lodge Privately", value: "10" },
+        { label: "Minimum Group Size to Book Lodge Privately", value: "10" },
       ],
       dailyIncludes: DAILY_RATE_INCLUDES,
       extras: RATE_EXTRAS,
@@ -460,8 +460,8 @@ const lodgeData: Lodge[] = [
       kind: "published",
       seasonLabel: "Season 2026–27",
       rows: [
-        { label: "Hunter — 1x1 guiding", value: "USD 790 per day", emphasis: true },
-        { label: "Non-hunter", value: "USD 490 per day", emphasis: true },
+        { label: "Hunter — 1x1 guiding", value: "USD 790 per night", emphasis: true },
+        { label: "Non-hunter", value: "USD 490 per night", emphasis: true },
       ],
       feeGroups: [
         {
