@@ -6,8 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
   const now = new Date();
 
-  // Shells with no client copy yet (Gallery, Our Team, Articles, Blog,
-  // Newsletter, the Plan Your Trip sub-pages) are intentionally left out —
+  // Shells with no client copy yet (Our Team, Articles, Blog, the Plan Your
+  // Trip sub-pages) are intentionally left out —
   // they're noindex until content arrives. See generateMetadata/metadata on
   // each of those routes.
   const staticRoutes = [
@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rates",
     "/schedule-a-call",
     "/why-flyways/newsletter",
+    "/gallery/photo",
+    "/gallery/video",
     "/contact",
     "/privacy",
     "/terms",

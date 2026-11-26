@@ -48,6 +48,12 @@ const nextConfig: NextConfig = {
         hostname: "pm7wtjb3rusbf6oi.public.blob.vercel-storage.com",
         pathname: "/team/**",
       },
+      // Miniaturas de los videos de Vimeo (Video Gallery y experiencias).
+      {
+        protocol: "https",
+        hostname: "i.vimeocdn.com",
+        pathname: "/video/**",
+      },
     ],
   },
   async redirects() {

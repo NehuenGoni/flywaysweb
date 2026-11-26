@@ -130,6 +130,45 @@ export function withLodgeMedia(lodge: Lodge): Lodge {
   };
 }
 
+/* ── Photo Gallery (/gallery/photo) ──────────────────────────────────────── */
+
+/**
+ * Fotos "de experiencia" para la galería general: campo, caza, servicio y
+ * comida. Las de habitaciones/casas (the-lodging) quedan afuera porque ya
+ * se ven en cada página de lodge. Agrupadas por experiencia, en el orden
+ * del menú.
+ */
+const galleryGroups: { experienceSlug: string; label: string; folder: string; sections?: string[] }[] = [
+  { experienceSlug: "dove-hunting-cordoba", label: "Dove Hunting", folder: "dove-hunting-cordoba", sections: ["the-shooting", "the-service"] },
+  { experienceSlug: "mixed-bag", label: "Mixed Bag", folder: "mixed-bag", sections: ["the-shooting", "the-service"] },
+  { experienceSlug: "big-game", label: "Big Game", folder: "big-game", sections: ["the-hunting", "the-service"] },
+  // Los programas de pesca no traen subcarpetas por sección: van todas menos las de habitaciones.
+  { experienceSlug: "fly-fishing-patagonia", label: "Fly Fishing", folder: "patagonia-fly-fishing" },
+];
+
+export interface PhotoGroup {
+  experienceSlug: string;
+  label: string;
+  photos: MediaRef[];
+}
+
+export function galleryPhotoGroups(): PhotoGroup[] {
+  return galleryGroups
+    .map(({ experienceSlug, label, folder, sections }) => {
+      const paths = photosIn(folder).filter((p) =>
+        sections
+          ? sections.some((s) => p.includes(`/${s}/`))
+          : !/bedroom/i.test(p),
+      );
+      return {
+        experienceSlug,
+        label,
+        photos: paths.map((p, i) => ref(p, `${label} — photo ${i + 1}`)),
+      };
+    })
+    .filter((g) => g.photos.length > 0);
+}
+
 /* ── Programas de pesca ──────────────────────────────────────────────────── */
 
 export interface ProgramMedia {

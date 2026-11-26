@@ -1,17 +1,59 @@
 import type { Metadata } from "next";
-import { ComingSoonShell } from "@/components/ui/ComingSoonShell";
+import { PageHero } from "@/components/ui/PageHero";
+import { Section, Eyebrow } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { VimeoEmbed } from "@/components/media/VimeoEmbed";
+import { VideoGrid } from "@/components/media/VideoGrid";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { mainVideo, videos } from "@/content/videos";
+import { getExperience } from "@/content/index";
+import { withVimeoMeta } from "@/lib/vimeo";
 
 export const metadata: Metadata = {
   title: "Video Gallery",
-  robots: { index: false, follow: true },
+  description:
+    "Watch FlyWays Argentina in the field: our lodges in Córdoba, mixed bag in Buenos Aires, big game in La Pampa and fly fishing in Patagonia.",
+  alternates: { canonical: "/gallery/video" },
 };
 
-export default function GalleryVideoPage() {
+export default async function GalleryVideoPage() {
+  const [main, ...rest] = await Promise.all([mainVideo, ...videos].map(withVimeoMeta));
+
+  // Etiqueta de cada tarjeta: el navLabel de su experiencia (ej. "Dove Hunting").
+  const labels = Object.fromEntries(
+    rest.flatMap((v) => {
+      const label = v.experienceSlug && getExperience(v.experienceSlug)?.navLabel;
+      return label ? [[v.vimeoId, label]] : [];
+    }),
+  );
+
   return (
-    <ComingSoonShell
-      eyebrow="Gallery"
-      title="Video Gallery"
-      body="Field footage from FlyWays trips is on the way. In the meantime, schedule a call and we'll walk you through it."
-    />
+    <>
+      <PageHero
+        eyebrow="Gallery"
+        title="Video Gallery"
+        subhead="FlyWays in the field — press play and come along."
+      />
+
+      <Section tone="paper">
+        <Reveal>
+          <Eyebrow>Featured</Eyebrow>
+          <h2 className="font-display mt-3 text-3xl sm:text-4xl">{main.title}</h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <VimeoEmbed video={main} className="mt-8" sizes="(min-width: 1280px) 1200px, 100vw" />
+        </Reveal>
+      </Section>
+
+      <Section tone="paperDim">
+        <Reveal>
+          <Eyebrow>More from the field</Eyebrow>
+          <h2 className="font-display mt-3 mb-10 text-3xl sm:text-4xl">Our experiences on video</h2>
+        </Reveal>
+        <VideoGrid videos={rest} labels={labels} />
+      </Section>
+
+      <CtaBand heading="Ready to see it in person?" />
+    </>
   );
 }
