@@ -6,6 +6,17 @@ import { LodgeCard } from "@/components/lodge/LodgeCard";
 import { PlanRoute } from "@/components/plan/PlanRoute";
 import { LeadSection } from "@/components/sections/LeadSection";
 import { getExperience, lodgesForExperience } from "@/content/index";
+import type { SeasonColumn } from "@/content/types";
+
+/**
+ * The two dove-hunting rate seasons. The lodge's When to Come table now
+ * splits the year into four quarters (for the weather); this page keeps the
+ * simpler two-season view that matches the rates.
+ */
+const seasonColumns: SeasonColumn[] = [
+  { id: "summer", name: "Summer Season", window: "Jan 1 – Mar 31", summary: "Sunflower Season" },
+  { id: "regular", name: "Regular Season", window: "Apr 1 – Dec 31", summary: "Corn and soy bean harvesting season" },
+];
 
 export const metadata: Metadata = {
   title: "Plan your trip",
@@ -16,10 +27,6 @@ export const metadata: Metadata = {
 export default function PlanYourTripPage() {
   const doveExperience = getExperience("dove-hunting-cordoba");
   const doveLodges = doveExperience ? lodgesForExperience(doveExperience) : [];
-  // The dove-hunting experience doesn't carry its own WhenToCome table (the
-  // per-lodge ones are the source of truth) — fall back to the first lodge's.
-  const whenToCome = doveExperience?.whenToCome ?? doveLodges[0]?.whenToCome;
-  const seasonColumns = whenToCome?.columns ?? [];
 
   return (
     <>

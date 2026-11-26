@@ -51,22 +51,47 @@ const lodgeData: Lodge[] = [
     ],
     whenToCome: {
       heading: "When to Come?",
+      // One column per quarter of the year so winter has its own numbers
+      // (the old "Regular Season" column averaged Apr–Dec together). Prices
+      // live in the rates card; the "Rate Season" row links each quarter to it.
+      //
+      // Temperatures and rainfall: official WMO/SMN 1991–2020 climate normals
+      // for Córdoba (Córdoba Observatorio), averaged over each quarter and
+      // converted to °F / inches; rainfall is the monthly average for the
+      // quarter. Northern Córdoba runs slightly warmer than the city.
+      //
+      // TODO(client): the client's document is inconsistent — the Rates table
+      // says "Apr 1 – Oct 31" for Regular Season, the old When to Come table
+      // said "Apr 1 – Dec 31". Assumed Dec 31. Confirm before launch.
       columns: [
-        { id: "summer", name: "Summer Season", window: "Jan 1 – Mar 31", summary: "Sunflower Season" },
-        // TODO(client): the client's document is inconsistent — the Rates
-        // table says "Apr 1 – Oct 31" for Regular Season, the When to Come
-        // table says "Apr 1 – Dec 31". Assumed Dec 31 (matches Posta del
-        // Norte and doesn't leave Nov/Dec without a season on a lodge sold
-        // as year-round). Confirm with the client before launch.
-        { id: "regular", name: "Regular Season", window: "Apr 1 – Dec 31", summary: "Corn and soy bean harvesting season" },
+        { id: "summer", name: "Summer", window: "Jan 1 – Mar 31", summary: "Sunflower season" },
+        { id: "fall", name: "Fall", window: "Apr 1 – Jun 30", summary: "Corn and soy bean harvest" },
+        { id: "winter", name: "Winter", window: "Jul 1 – Sep 30", summary: "Wheat season" },
+        { id: "spring", name: "Spring", window: "Oct 1 – Dec 31", summary: "Planting season" },
       ],
       rows: [
-        { label: "Average High Temp (°F)", values: ["85", "83"] },
-        { label: "Average Low Temp (°F)", values: ["63", "59"] },
-        { label: "Rainfall (inches)", values: ["4.3", "3.9"] },
-        { label: "Types of Shooting", values: ["Sunflower fields and farmland", "Farmland and roosting areas"] },
-        { label: "Daily Price", values: ["$890 / day", "$760 / day"] },
-        { label: "Description", values: ["Sunflower Season", "Corn and soy bean harvesting season"] },
+        { label: "Average High Temp (°F)", values: ["85", "71", "70", "84"] },
+        { label: "Average Low Temp (°F)", values: ["64", "49", "46", "60"] },
+        { label: "Rainfall (inches / month)", values: ["4.6", "1.2", "0.6", "4.3"] },
+        {
+          label: "Types of Shooting",
+          values: [
+            "Sunflower fields and farmland",
+            "Farmland and roosting areas",
+            "Farmland and roosting areas",
+            "Farmland and roosting areas",
+          ],
+        },
+        { label: "Rate Season", values: ["Summer Season", "Regular Season", "Regular Season", "Regular Season"] },
+        {
+          label: "Description",
+          values: [
+            "Sunflower season: hot days, green fields and doves feeding on the sunflowers around the lodge",
+            "Corn and soy bean harvest: mild days and huge flocks moving to the freshly cut fields",
+            "Wheat season: cool, crisp and dry, with doves concentrated on the big roosts and winter wheat",
+            "Planting season: warm days return and doves work the newly planted fields",
+          ],
+        },
       ],
     },
     rates: {
