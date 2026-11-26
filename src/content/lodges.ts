@@ -14,7 +14,7 @@ const lodgeData: Lodge[] = [
     name: "Estancia Los Chañares",
     location: "Northern Córdoba",
     species: ["Dove"],
-    capacity: "9 bedrooms · Books privately for groups of 10+",
+    capacity: "9 bedrooms · Up to 18 guests",
     heroSubhead: "5 Star accommodations with unbeatable dove hunting",
     cardSummary:
       "Our flagship lodge, embedded in the rolling hills of northern Córdoba — the reference point for premium dove hunting in Argentina for over twenty years.",
@@ -90,9 +90,11 @@ const lodgeData: Lodge[] = [
     slug: "posta-del-norte",
     status: "complete",
     name: "Posta del Norte",
-    location: "Northern Córdoba · On Route 9",
+    location: "Northern Córdoba",
     species: ["Dove"],
-    capacity: "8 bedrooms · Books privately for groups of 7+",
+    // TODO(client): el punto 17 dice 7 habitaciones, pero el texto de The
+    // Lodging describe ocho ("Eight rooms…", "8 rooms…"). Confirmar.
+    capacity: "7 bedrooms · Up to 14 guests",
     heroSubhead: "Private Lodge for Small Groups",
     cardSummary:
       "Purpose-built for privacy in 1995. Reserve the entire property for groups of seven or more — between the two largest dove grounds in northern Córdoba.",
