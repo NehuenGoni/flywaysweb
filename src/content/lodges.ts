@@ -30,7 +30,7 @@ const lodgeData: Lodge[] = [
         bullets: [
           "Prime position in northern Córdoba with best access to hunting grounds",
           "Nine spacious rooms",
-          "Asado and Argentina's finest wines",
+          "Argentina's finest wines",
           "Pool and Jacuzzi area",
           "Field lunches and delicious Argentinean style asados",
           "Fire pits to relax at dusk",
