@@ -34,11 +34,11 @@ export default function PlanYourTripPage() {
         <Reveal>
           <Eyebrow size="lg">01 — When should I come?</Eyebrow>
           <h2 className="font-display mt-3 max-w-2xl text-3xl sm:text-4xl">
-            High season runs all year
+            Our season runs all year round
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
-            Argentina shoots year-round — there&apos;s no off-season to plan
-            around. Two seasons, both exceptional; come whenever suits you.
+            In Córdoba the doves fly all year — there&apos;s no off-season to
+            plan around. Two seasons, both exceptional; come whenever suits you.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
