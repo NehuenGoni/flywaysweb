@@ -26,7 +26,8 @@ triggers de GA4 sin tener que traducir nada.
 
 | Evento (`event`)  | Cuándo dispara                                              | Parámetros                                                              |
 | ------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `generate_lead`    | Envío exitoso de cualquiera de los tres formularios (conversión principal) | `form_name`: `Main Contact Form` \| `Join the FlyWays Community` · `variant`: `compact` \| `full` \| `newsletter` · `newsletter_opt_in`: `true`/`false` · `page_type`: `Thank You` · `language`: `EN` · `business_unit`, `experience` (si aplica) |
+| `generate_lead`    | Envío exitoso del formulario Schedule a Call (variantes compact/full) — conversión principal. **El pop-up de newsletter ya no lo dispara.** | `form_name`: `Main Contact Form` · `variant`: `compact` \| `full` · `newsletter_opt_in`: `true`/`false` · `page_type`: `Thank You` · `language`: `EN` · `business_unit`, `experience` (si aplica) |
+| `newsletter_signup` | Suscripción al newsletter registrada correctamente: envío exitoso del pop-up "Join the FlyWays Community" (y de `/why-flyways/newsletter`), o envío exitoso de Schedule a Call con el checkbox de newsletter tildado (en ese caso dispara **junto con** `generate_lead`). No es una consulta comercial. | `form_name`: `Join the FlyWays Community` \| `Main Contact Form` · `signup_method`: `popup` \| `lead_form_checkbox` · `page_type` (de la ruta) · `language`: `EN` · `business_unit`, `experience` (si aplica) |
 | `click_email`      | Clic en un enlace `mailto:`                                  | `cta_name`: `Email Us` · `page_type` · `language` · `business_unit`, `experience` (si aplica) |
 | `click_phone`      | Clic en un enlace `tel:`                                     | `cta_name`: `Call Us` · `page_type` · `language` · `business_unit`, `experience` (si aplica) |
 | `click_whatsapp`   | Clic en el enlace de WhatsApp                                | `cta_name`: `WhatsApp` · `page_type` · `language` · `business_unit`, `experience` (si aplica) |
@@ -46,7 +47,8 @@ GA4. No crear un tag de pageview manual para evitar duplicados.
 | `page_type`      | `Home` · `Experience` · `Lodge` · `Contact` · `About` (`/why-flyways`) · `Plan Your Trip` · `Thank You` |
 | `language`       | `EN` (constante — el sitio no tiene i18n, ver "Pendiente" abajo)                            |
 | `form_name`      | `Main Contact Form` (Schedule a Call, variantes compact/full) · `Join the FlyWays Community` (pop-up de newsletter) |
-| `newsletter_opt_in` | `true` \| `false` — boolean, checkbox pre-tildado por defecto en compact/full; siempre `true` en el form de newsletter |
+| `newsletter_opt_in` | `true` \| `false` — boolean, checkbox pre-tildado por defecto en compact/full (solo en `generate_lead`) |
+| `signup_method`  | `popup` (pop-up / página de newsletter) · `lead_form_checkbox` (checkbox de Schedule a Call) — solo en `newsletter_signup` |
 | `cta_name`       | `Schedule a Call` · `Email Us` · `Call Us` · `WhatsApp`                                    |
 | `nav_group`      | `Experiences` (clic en experiencia) · `navLabel` de la experiencia padre (clic en uno de sus lodges anidados, ej. `Dove Hunting`) |
 | `nav_item`       | `navLabel` de cada experiencia · nombre del lodge (ej. `Estancia Los Chañares`)                      |
@@ -59,11 +61,13 @@ tercera unidad de negocio no contemplada en la guía original de marketing.
 `page_type` se deriva automáticamente de la ruta actual
 (`pageTypeFromPathname` en `src/lib/analytics.ts`); no hace falta pasarlo a
 mano salvo en `generate_lead` y `view_experience`, que usan un valor fijo.
+`newsletter_signup` lo deriva de la ruta desde la que se envió el formulario.
 
 ### Dónde vive cada evento en el código
 
 - Definiciones y helpers de contexto: `src/lib/analytics.ts`
-- `generate_lead` → `src/components/contact/LeadForm.tsx`
+- `generate_lead` → `src/components/contact/LeadForm.tsx` (`CompactForm`, `FullForm`)
+- `newsletter_signup` → `src/components/contact/LeadForm.tsx` (`NewsletterForm`, y `CompactForm`/`FullForm` cuando el checkbox está tildado)
 - `click_email` / `click_phone` / `click_whatsapp` → `src/components/ui/ContactChannelLink.tsx` (usado por el footer, `/contact` y `LeadSection`)
 - `click_cta` → `src/components/ui/ScheduleCallButton.tsx` (usado por el header, hero, `CtaBand`, `LeadSection`, `RatesTable` y las páginas de experiencia/lodge/contact)
 - `view_experience` → `src/components/experience/ViewExperienceTracker.tsx`, montado en `src/app/experiences/[slug]/page.tsx`

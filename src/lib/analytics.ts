@@ -63,7 +63,11 @@ function contextParams(context: AnalyticsContext) {
   };
 }
 
-/** Envío exitoso del formulario de lead. Conversión principal. */
+/**
+ * Envío exitoso del formulario Schedule a Call (compact/full). Conversión
+ * principal. El pop-up de newsletter NO dispara este evento: usa
+ * `newsletter_signup` para no contarse como consulta comercial.
+ */
 export function trackLead({
   formName = "Main Contact Form",
   variant,
@@ -73,7 +77,7 @@ export function trackLead({
   experience,
 }: {
   formName?: string;
-  variant: "compact" | "full" | "newsletter";
+  variant: "compact" | "full";
   /** Ruta desde la que se envió el formulario (uso interno, no de la guía). */
   source: string;
   /** Si tildó el checkbox de newsletter al enviar. */
@@ -88,6 +92,35 @@ export function trackLead({
     source,
     newsletter_opt_in: Boolean(newsletterOptIn),
     ...contextParams({ pageType: "Thank You", businessUnit, experience }),
+  });
+}
+
+/**
+ * Suscripción al newsletter registrada correctamente (después del POST
+ * exitoso). Se dispara desde el pop-up "Join the FlyWays Community" y desde
+ * el checkbox de newsletter del formulario Schedule a Call — en ese caso
+ * junto con `generate_lead`.
+ */
+export function trackNewsletterSignup({
+  formName,
+  signupMethod,
+  source,
+  businessUnit,
+  experience,
+}: {
+  formName: "Join the FlyWays Community" | "Main Contact Form";
+  signupMethod: "popup" | "lead_form_checkbox";
+  /** Ruta desde la que se envió el formulario (uso interno, no de la guía). */
+  source: string;
+  businessUnit?: BusinessUnit;
+  experience?: string;
+}) {
+  sendGTMEvent({
+    event: "newsletter_signup",
+    form_name: formName,
+    signup_method: signupMethod,
+    source,
+    ...contextParams({ pageType: pageTypeFromPathname(source), businessUnit, experience }),
   });
 }
 

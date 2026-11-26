@@ -14,7 +14,7 @@ import {
   type LeadFullInput,
   type LeadNewsletterInput,
 } from "@/lib/lead";
-import { trackLead, type BusinessUnit } from "@/lib/analytics";
+import { trackLead, trackNewsletterSignup, type BusinessUnit } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { countries } from "@/data/countries";
 import { subdivisionsByCountry } from "@/data/subdivisions";
@@ -185,6 +185,15 @@ function CompactForm({
         businessUnit,
         experience,
       });
+      if (data.subscribeNewsletter) {
+        trackNewsletterSignup({
+          formName: "Main Contact Form",
+          signupMethod: "lead_form_checkbox",
+          source: pathname,
+          businessUnit,
+          experience,
+        });
+      }
     } catch {
       setError("root", {
         message: "Something went wrong. Please email us — we'll get right back to you.",
@@ -318,10 +327,10 @@ function NewsletterForm({
     try {
       await postLead({ ...data, source: pathname });
       setSubmitted(true);
-      trackLead({
+      trackNewsletterSignup({
+        formName: "Join the FlyWays Community",
+        signupMethod: "popup",
         source: pathname,
-        variant: "newsletter",
-        newsletterOptIn: true,
       });
     } catch {
       setError("root", {
@@ -453,6 +462,15 @@ function FullForm({
         businessUnit,
         experience,
       });
+      if (data.subscribeNewsletter) {
+        trackNewsletterSignup({
+          formName: "Main Contact Form",
+          signupMethod: "lead_form_checkbox",
+          source: pathname,
+          businessUnit,
+          experience,
+        });
+      }
     } catch {
       setError("root", {
         message: "Something went wrong. Please email us — we'll get right back to you.",
