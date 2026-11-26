@@ -1,4 +1,4 @@
-import { RATE_EXTRAS, PAYMENT_TERMS, type Lodge } from "./types";
+import { RATE_EXTRAS, PAYMENT_TERMS, DAILY_RATE_INCLUDES, type Lodge } from "./types";
 import { withLodgeMedia } from "./media";
 
 /**
@@ -81,6 +81,7 @@ const lodgeData: Lodge[] = [
         { label: "Number of Double Rooms", value: "9" },
         { label: "Clients to Book Lodge Privately", value: "10" },
       ],
+      dailyIncludes: DAILY_RATE_INCLUDES,
       extras: RATE_EXTRAS,
       payment: PAYMENT_TERMS,
     },
@@ -138,6 +139,7 @@ const lodgeData: Lodge[] = [
         "Packages include accommodations, all meals and beverages, professional guides, chef service, daily laundry, Wi-Fi, round-trip transfers from Córdoba Airport, and 24/7 assistance from your FlyWays travel specialist.",
         "Additional costs may include shotgun shells, gun rental, hunting permits, field transportation, and discretionary gratuities. Prices should be reviewed regularly before publishing, since ammunition and permit costs may change.",
       ],
+      dailyIncludes: DAILY_RATE_INCLUDES,
       extras: RATE_EXTRAS,
       payment: PAYMENT_TERMS,
     },

@@ -83,6 +83,8 @@ export interface RateRow {
 
 interface RatesBase {
   seasonLabel: string;
+  /** "All of our daily rates include" list, shown beside the rates card. */
+  dailyIncludes?: string[];
   /** Secondary titled price tables, e.g. "Trophy fees" on big game lodges. */
   feeGroups?: { title: string; rows: RateRow[] }[];
   /** Accessory costs with a price: shells, license, rental, transfer. */
@@ -331,7 +333,29 @@ export const RATE_EXTRAS: RateRow[] = [
   { label: "Shells", value: "$22.75 / box of 25" },
   { label: "Hunting license", value: "$75 / day" },
   { label: "Gun rental", value: "$85 / day" },
-  { label: "Field transfer (one-time)", value: "$120" },
+];
+
+/**
+ * "All of our daily rates include" — the dove-hunting lodges' shared list
+ * (client copy, same for Los Chañares and Posta del Norte). Rendered under
+ * the rates intro on the lodge page.
+ */
+export const DAILY_RATE_INCLUDES: string[] = [
+  "5 star accommodations",
+  "All 3 course meals",
+  "All beverages",
+  "Private chef",
+  "English speaking hosts 24/7",
+  "Daily laundry service",
+  "Transfers to and from the fields",
+  "Transfers in/out from Córdoba airport",
+  "24/7 assistance from our sales team",
+  "Open bar (alcoholic and non-alcoholic beverages)",
+  "Housekeeping",
+  "Wi-Fi service",
+  "Hot tub and pool access",
+  "Landowner fees for hunting grounds",
+  "All local taxes",
 ];
 
 export const PAYMENT_TERMS: string[] = [
