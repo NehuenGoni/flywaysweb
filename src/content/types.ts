@@ -360,7 +360,6 @@ export const DAILY_RATE_INCLUDES: string[] = [
 
 export const PAYMENT_TERMS: string[] = [
   "50% deposit to confirm dates (non-refundable)",
-  "Balance due 60 days prior",
-  "Trip insurance available upon request",
-  "Credit card surcharge: 3.95%",
+  "Balance due 60 days prior to arrival",
+  "Optional trip insurance purchase",
 ];
