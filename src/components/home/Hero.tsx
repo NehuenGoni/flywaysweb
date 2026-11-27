@@ -54,20 +54,27 @@ export function Hero() {
         </motion.div>
       </Container>
 
-      <motion.div
+      {/* Scroll cue: jumps to the section right after the hero. */}
+      <motion.button
+        type="button"
+        aria-label="Scroll to content"
+        onClick={(e) => {
+          const next = e.currentTarget.closest("section")?.nextElementSibling;
+          next?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="group absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer rounded-full p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
       >
-        <motion.div
+        <motion.span
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="flex h-10 w-6 items-start justify-center rounded-full border border-paper/30 p-1.5"
+          className="flex h-10 w-6 items-start justify-center rounded-full border border-paper/30 p-1.5 transition-colors group-hover:border-paper/70"
         >
-          <span className="block h-2 w-1 rounded-full bg-paper/60" />
-        </motion.div>
-      </motion.div>
+          <span className="block h-2 w-1 rounded-full bg-paper/60 transition-colors group-hover:bg-paper" />
+        </motion.span>
+      </motion.button>
     </section>
   );
 }
