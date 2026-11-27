@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
-import { Section, Eyebrow } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { LodgeCard } from "@/components/lodge/LodgeCard";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -26,9 +26,8 @@ export default function LodgesPage() {
       {groups.map((group, gi) => (
         <Section key={group.experience.slug} tone={gi % 2 === 0 ? "paper" : "paperDim"}>
           <Reveal>
-            <Eyebrow>{group.experience.navLabel}</Eyebrow>
-            <h2 className="font-display mt-3 text-3xl sm:text-4xl">
-              {group.experience.navLabel} lodges
+            <h2 className="font-display text-3xl sm:text-4xl">
+              {group.experience.navLabel} Lodges
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
