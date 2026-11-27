@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-type Route = { hub: string; note: string };
+/** `direct`: nonstop to Córdoba, no hub (e.g. Madrid). */
+type Route = { hub: string; note: string; direct?: boolean };
 
 // Suggested routings into Córdoba (COR), taken from the old site's Trip
 // Planning page (flyways.com/trip-planning.html). Córdoba has direct service
@@ -44,9 +45,14 @@ const routes: Record<string, Route> = {
     hub: "Buenos Aires (EZE)",
     note: "Flying from London to Córdoba is relatively easy. There are direct flights to Buenos Aires and Santiago. The most common route is an overnight British Airways flight to Buenos Aires, then a connection to Córdoba.",
   },
+  Madrid: {
+    hub: "",
+    direct: true,
+    note: "Madrid has a direct flight to Córdoba (COR–MAD) — no connections needed. The easiest way to reach the lodges from Europe.",
+  },
   "Europe / Middle East": {
     hub: "Buenos Aires (EZE)",
-    note: "Most cities require two connections, first through London, Paris, Amsterdam, Madrid, Rome, Frankfurt, Miami or New York. The most common route is an overnight flight to Buenos Aires, then a connection to Córdoba the next day.",
+    note: "Most cities require two connections, first through Madrid, London, Paris, Amsterdam, Rome, Frankfurt, Miami or New York. The most common route is an overnight flight to Buenos Aires, then a connection to Córdoba the next day.",
   },
 };
 
@@ -92,7 +98,7 @@ export function PlanRoute() {
               {city} → Córdoba (COR)
             </div>
             <h3 className="font-display mt-2 text-2xl text-paper">
-              Connect via {route.hub}
+              {route.direct ? "Fly direct to Córdoba" : `Connect via ${route.hub}`}
             </h3>
             <p className="mt-3 leading-relaxed text-paper/75">{route.note}</p>
             <p className="mt-4 text-sm text-paper/55">
