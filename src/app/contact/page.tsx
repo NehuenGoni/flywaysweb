@@ -32,8 +32,8 @@ export default function ContactPage() {
               </div>
               <h2 className="font-display mt-2 text-3xl">Schedule a call</h2>
               <p className="mt-3 text-ink/70">
-                Pick a time that works for you. We&apos;ll talk through dates,
-                experience and lodge — no obligation.
+                Tell us your preferred time for a call. We&apos;ll talk through
+                dates, experience and lodge — no obligation.
               </p>
               <ScheduleCallButton placement="page" variant="primary" size="lg" className="mt-6" />
             </div>
