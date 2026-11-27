@@ -119,7 +119,7 @@ export interface Lodge {
   slug: string;
   status: ContentStatus;
   name: string;
-  /** e.g. "Buenos Aires" | "Northern Córdoba · On Route 9" */
+  /** Province or region the visitor recognizes, e.g. "Buenos Aires" | "Northern Córdoba" | "Patagonia". Shown in the menu, cards and hero. */
   location: string;
   /** The "Animal type" row of the lodge fact sheet, e.g. ["Duck", "Pigeon", "Perdiz", "Dove"]. */
   species: string[];

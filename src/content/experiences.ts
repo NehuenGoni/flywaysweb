@@ -1,7 +1,7 @@
 import type { Experience } from "./types";
 import { withExperienceMedia } from "./media";
 import { programs } from "./programs";
-import { cordobaExperiences, discoverCordoba, patagoniaActivities, tulipExperience, sideTrips } from "./activities";
+import { cordobaExperiences, patagoniaActivities, tulipExperience, sideTrips } from "./activities";
 
 /**
  * Experiences are the entry point of the site and the core of SEO. Each
@@ -210,7 +210,9 @@ const experienceData: Experience[] = [
     },
     offering: {
       kind: "activities",
-      groups: [cordobaExperiences, discoverCordoba, patagoniaActivities],
+      // The old "Discover Córdoba" group was merged into cordobaExperiences
+      // at the client's request (it repeated golf, polo and horseback riding).
+      groups: [cordobaExperiences, patagoniaActivities],
       features: [tulipExperience],
       sideTrips,
     },

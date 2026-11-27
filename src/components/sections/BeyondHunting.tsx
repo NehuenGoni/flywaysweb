@@ -6,7 +6,7 @@ import { getExperience, hasActivities } from "@/content/index";
 type Tone = "paper" | "paperDim" | "teal";
 
 /**
- * Teaser for the "Beyond the Hunt" experience: a handful of Discover Córdoba
+ * Teaser for the "Beyond the Hunt" experience: the first few Córdoba
  * activities plus the side-trip destinations, both sourced from
  * src/content/activities.ts via the beyond-the-hunt experience — not
  * hardcoded here. Rendered on the home page and on /experiences.

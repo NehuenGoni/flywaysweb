@@ -367,7 +367,7 @@ const lodgeData: Lodge[] = [
     slug: "river-bend-patagonia",
     status: "complete",
     name: "River Bend Patagonia",
-    location: "Chimehuin River Valley · Patagonia",
+    location: "Patagonia",
     species: ["Red Stag", "Russian Boar", "California Quail"],
     heroSubhead: "Cast & blast in the Andes foothills: red stag, wild quail and trout",
     cardSummary:

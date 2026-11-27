@@ -55,7 +55,10 @@ function navGrandchildrenFor(experience: (typeof experiences)[number]): NavGrand
     return experience.offering.programs.map((p) => ({
       label: p.name,
       href: `/experiences/${experience.slug}#${p.slug}`,
-      sublabel: p.location,
+      // The menu shows a region the visitor recognizes (province/city), not
+      // the program's detailed location (e.g. Los Alerces National Park),
+      // which stays on the program block. All fishing programs are in Patagonia.
+      sublabel: "Patagonia",
     }));
   }
   return lodgesForExperience(experience).map((l) => ({
