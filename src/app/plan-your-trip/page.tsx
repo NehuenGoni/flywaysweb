@@ -97,8 +97,10 @@ export default function PlanYourTripPage() {
             Easier than you&apos;d think
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-paper/75">
-            Most guests route through Buenos Aires and connect to Córdoba. Pick
-            your departure city for a suggested routing.
+            Córdoba is a city of over 3 million people, so there are plenty of
+            flight options. It has direct service from Buenos Aires, Lima,
+            Santiago, Panama, São Paulo and Rio — pick your departure city for
+            the most common routing.
           </p>
         </Reveal>
         <div className="mt-10">

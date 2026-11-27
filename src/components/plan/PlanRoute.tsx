@@ -7,16 +7,47 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type Route = { hub: string; note: string };
 
-// Suggested routings into Córdoba (COR), almost always via Buenos Aires (EZE/AEP)
-// or a regional hub. Final flights are arranged together when you book.
+// Suggested routings into Córdoba (COR), taken from the old site's Trip
+// Planning page (flyways.com/trip-planning.html). Córdoba has direct service
+// from Buenos Aires, Lima, Santiago, Panama, São Paulo and Rio; everything
+// else needs one more connection. `hub` is the most common route.
 const routes: Record<string, Route> = {
-  Miami: { hub: "Buenos Aires (EZE)", note: "Direct overnight to Buenos Aires, then a short connection to Córdoba. The easiest gateway from the US." },
-  "New York": { hub: "Buenos Aires (EZE)", note: "Direct overnight to Buenos Aires, then connect to Córdoba." },
-  Atlanta: { hub: "Buenos Aires (EZE)", note: "Direct overnight to Buenos Aires, then connect to Córdoba." },
-  Houston: { hub: "Buenos Aires or Panama / Lima", note: "Overnight to Buenos Aires, or route via Panama City / Lima, then on to Córdoba." },
-  Dallas: { hub: "Buenos Aires or Lima", note: "Overnight to Buenos Aires, or via Lima, then connect to Córdoba." },
-  "Los Angeles": { hub: "Lima / Santiago / Buenos Aires", note: "Route via Lima, Santiago or Buenos Aires, then a short hop to Córdoba." },
-  London: { hub: "São Paulo / Buenos Aires", note: "Via São Paulo or Buenos Aires, then connect to Córdoba. We'll help line up the schedule." },
+  Miami: {
+    hub: "Santiago",
+    note: "Flying from Miami to Córdoba is relatively easy. There are direct flights to Buenos Aires, Lima and Santiago. The most common route is an overnight American or LATAM flight to Santiago, then a morning flight to Córdoba.",
+  },
+  "New York": {
+    hub: "Santiago",
+    note: "Flying from New York to Córdoba is relatively easy. There are direct flights from JFK to Buenos Aires and Santiago. The most common route is an overnight American flight to Santiago, then a morning flight to Córdoba.",
+  },
+  Atlanta: {
+    hub: "Santiago",
+    note: "Flying from Atlanta to Córdoba is relatively easy. There are direct flights to Buenos Aires and Santiago. The most common route is an overnight Delta flight to Santiago, then a morning flight to Córdoba.",
+  },
+  Houston: {
+    hub: "Buenos Aires (EZE)",
+    note: "Flying from Houston to Córdoba is relatively easy. There are direct flights to Buenos Aires, Santiago, Panama and São Paulo, each with a short connection to Córdoba. The most common route is an overnight flight to Buenos Aires, then a connection from EZE to Córdoba.",
+  },
+  Dallas: {
+    hub: "Santiago",
+    note: "Flying from Dallas to Córdoba is relatively easy. There are direct flights to Buenos Aires, Santiago, Panama and São Paulo. The most common route is an overnight American flight to Santiago, then a morning flight to Córdoba.",
+  },
+  "Los Angeles": {
+    hub: "Panama",
+    note: "Flying from Los Angeles to Córdoba is relatively easy. There are direct flights to Lima and Panama. The most common route is an overnight Copa flight to Panama, then an evening flight to Córdoba.",
+  },
+  "Other US cities": {
+    hub: "a US hub + Santiago",
+    note: "Flying from a city not listed here requires two connections: first to one of the major US hubs (Miami, Dallas, Houston, Atlanta or New York), then a direct flight to a South American hub. The most common route is through Dallas on an overnight American flight to Santiago, then on to Córdoba.",
+  },
+  London: {
+    hub: "Buenos Aires (EZE)",
+    note: "Flying from London to Córdoba is relatively easy. There are direct flights to Buenos Aires and Santiago. The most common route is an overnight British Airways flight to Buenos Aires, then a connection to Córdoba.",
+  },
+  "Europe / Middle East": {
+    hub: "Buenos Aires (EZE)",
+    note: "Most cities require two connections, first through London, Paris, Amsterdam, Madrid, Rome, Frankfurt, Miami or New York. The most common route is an overnight flight to Buenos Aires, then a connection to Córdoba the next day.",
+  },
 };
 
 const cities = Object.keys(routes);
