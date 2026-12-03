@@ -37,7 +37,7 @@ export function Endorsements({ marks = defaultEndorsements }: { marks?: Endorsem
     <div className="border-b border-ink/10 bg-paper">
       <Container className="py-10">
         <Reveal>
-          <div className="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <ul
               className="animate-marquee flex w-max items-center gap-16"
               style={{ "--marquee-end": `${-100 / REPEAT}%` } as React.CSSProperties}

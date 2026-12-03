@@ -9,28 +9,26 @@ export type Testimonial = {
 };
 
 /**
- * TODO(client): replace these with REAL Google reviews before launch.
- * These are representative placeholders for layout only — do not publish
- * as-is. Pull verbatim quotes (and stars) from the FlyWays Google Business
- * profile once the Miami → Córdoba profile migration is done.
+ * Guest testimonials supplied by the client (verbatim). These are not Google
+ * reviews.
  */
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Twenty years of bird hunting all over the world, and Córdoba with FlyWays is the trip I keep coming back to. The shooting is unreal — but it's the people that make it.",
-    author: "Placeholder — Returning guest",
-    detail: "Texas, USA",
+      "This has been a fabulous trip!! Expectations were high but this was better than anything I ever expected. Food was fabulous, service was perfect — and let me tell you about the dove hunting — by far the best I have ever had. Tough to get outshot by a son and both sons-in-law, but the pleasure in watching them shoot exceeded my loss of pride. Thanks for a great stay.",
+    author: "Cal Wells",
+    detail: "Jackson, Mississippi",
   },
   {
     quote:
-      "The lodge, the food, the wine, the guides — every detail handled. My wife came along as a non-hunter and had just as good a week as I did.",
-    author: "Placeholder — First-time guest",
-    detail: "Georgia, USA",
+      "This was a surprise 40th B-day present for me! Also, a lifelong bucket list item! Juan and the team exceeded all expectations. We came for the dove hunting (which was unbelievable) but were blown away by the food and hospitality. We will be back!!",
+    author: "Dallas Coon",
+    detail: "Kerrville, Texas",
   },
   {
     quote:
-      "You can tell the owners are actually there. Nothing felt outsourced. Booked next year before we left.",
-    author: "Placeholder — Group of six",
-    detail: "Florida, USA",
+      "Thank you for helping me check off a bucket list hunt, while also helping us to celebrate our 25th anniversary. Everyone made us feel so special, as the service & care was 1st class. Now, as I go back to reality, it is unlikely that anyone at home will greet me with a cool towel & an Old Fashioned, but I’ll always have the memories… until we return!",
+    author: "Curt & Jennifer Joslin",
+    detail: "Porter, Texas",
   },
 ];
