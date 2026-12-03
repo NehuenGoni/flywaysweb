@@ -5,6 +5,17 @@
  * regenerá este archivo.
  */
 export const mediaIndex: Record<string, [width: number, height: number]> = {
+  "big-game/estancia-la-pampa/access/0eb909f9-9a82-4012-92af-bf48d05f80b0-1-105-c.webp": [768, 1024],
+  "big-game/estancia-la-pampa/access/9e888498-32a4-44e2-b1b3-88396205b9c3-1-105-c.webp": [1182, 665],
+  "big-game/estancia-la-pampa/hero/golden-hour-horned-companions.webp": [1673, 940],
+  "big-game/estancia-la-pampa/the-hunting/1783e904-1f1c-4f8c-8796-4541ecf1fd31.webp": [2400, 1350],
+  "big-game/estancia-la-pampa/the-hunting/5b409a4e-4f6c-49c3-a5a9-7008fdcbcd3a-1-102-o.webp": [2365, 1330],
+  "big-game/estancia-la-pampa/the-hunting/60fc6c35-d529-4a72-8127-6bf565266b27-1-102-o.webp": [2365, 1330],
+  "big-game/estancia-la-pampa/the-hunting/7ea210a6-7305-431d-8ec8-06f34ce10309-1-105-c.webp": [1024, 768],
+  "big-game/estancia-la-pampa/the-hunting/a0c6697c-72b1-49fe-b247-866192653865-1-105-c.webp": [1086, 724],
+  "big-game/estancia-la-pampa/the-lodging/1e996da6-f102-4f4a-997d-f4d36501a99d.webp": [2400, 1350],
+  "big-game/estancia-la-pampa/the-lodging/89b3c171-d0f2-4e1a-8c33-d99c2355518f.webp": [2400, 1350],
+  "big-game/estancia-la-pampa/the-service/65ddf395-426a-4e24-959e-f39db91eda12-1-105-c.webp": [1182, 665],
   "big-game/hero/5.webp": [2400, 1600],
   "big-game/mountain-lodge/the-hunting/dji-20230407-080850-234-2.webp": [2400, 1800],
   "big-game/mountain-lodge/the-hunting/ecb5b55c-42b2-4954-a937-ca8b9abf1234.webp": [1600, 1200],

@@ -48,10 +48,10 @@ interface LodgePhotos {
   hero: string;
   /**
    * La foto principal de cada sección, en el orden de lodge.sections
-   * (Lodging / Shooting|Hunting / Service). Va primera en el carrusel; el
-   * resto de la carpeta de la sección la sigue.
+   * (Lodging / Shooting|Hunting / Service, y Access si el lodge la tiene).
+   * Va primera en el carrusel; el resto de la carpeta de la sección la sigue.
    */
-  sections: [string, string, string];
+  sections: [string, string, string, string?];
 }
 
 const lodgePhotos: Record<string, LodgePhotos> = {
@@ -99,6 +99,16 @@ const lodgePhotos: Record<string, LodgePhotos> = {
       "the-lodging/rustic-lodge-gathering-by-the-fire.webp",
       "the-hunting/img-4904.webp",
       "the-service/ech7550.webp",
+    ],
+  },
+  "estancia-la-pampa": {
+    folder: "big-game/estancia-la-pampa",
+    hero: "hero/golden-hour-horned-companions.webp",
+    sections: [
+      "the-lodging/89b3c171-d0f2-4e1a-8c33-d99c2355518f.webp",
+      "the-hunting/1783e904-1f1c-4f8c-8796-4541ecf1fd31.webp",
+      "the-service/65ddf395-426a-4e24-959e-f39db91eda12-1-105-c.webp",
+      "access/9e888498-32a4-44e2-b1b3-88396205b9c3-1-105-c.webp",
     ],
   },
 };

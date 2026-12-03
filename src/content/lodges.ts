@@ -284,9 +284,6 @@ const lodgeData: Lodge[] = [
       },
     ],
   },
-  // TODO(client): fotos de estancia-la-pampa (hero + the-lodging / the-hunting /
-  // the-service). Cuando lleguen: subirlas a Blob, indexarlas en media-index.ts
-  // y agregar la entrada "estancia-la-pampa" en lodgePhotos (media.ts).
   // TODO(client): confirmar subhead/resumen (redactados por nosotros), tarifas,
   // temporadas (el texto original trae "March–November" y "March 1–August 10"),
   // y "3 assigned bathrooms" por habitación (¿error?).

@@ -28,7 +28,7 @@ export function PhotoCarousel({ photos, label }: { photos: MediaRef[]; label: st
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      className="group relative aspect-[4/5] w-full select-none overflow-hidden rounded-2xl bg-ink/10"
+      className="group relative aspect-[4/3] w-full select-none overflow-hidden rounded-2xl bg-ink/10"
       onPointerDown={(event) => {
         dragStart.current = event.clientX;
         dragged.current = false;

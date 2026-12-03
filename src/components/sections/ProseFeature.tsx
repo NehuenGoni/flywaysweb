@@ -54,14 +54,14 @@ export function ProseFeature({
             width={section.image.width ?? 1200}
             height={section.image.height ?? 1500}
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-[4/5] w-full rounded-2xl object-cover"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
           />
         ) : (
           <Placeholder
             tone={mediaTone}
             icon={mediaIcon}
             label={mediaLabel}
-            className="aspect-[4/5] w-full"
+            className="aspect-[4/3] w-full"
           />
         )}
       </Reveal>
