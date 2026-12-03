@@ -48,10 +48,11 @@ interface LodgePhotos {
   hero: string;
   /**
    * La foto principal de cada sección, en el orden de lodge.sections
-   * (Lodging / Shooting|Hunting / Service, y Access si el lodge la tiene).
-   * Va primera en el carrusel; el resto de la carpeta de la sección la sigue.
+   * (normalmente Lodging / Shooting|Hunting / Service, más Access si el lodge
+   * la tiene). Va primera en el carrusel; el resto de la carpeta de la sección
+   * la sigue.
    */
-  sections: [string, string, string, string?];
+  sections: string[];
 }
 
 const lodgePhotos: Record<string, LodgePhotos> = {
@@ -110,6 +111,12 @@ const lodgePhotos: Record<string, LodgePhotos> = {
       "the-service/65ddf395-426a-4e24-959e-f39db91eda12-1-105-c.webp",
       "access/9e888498-32a4-44e2-b1b3-88396205b9c3-1-105-c.webp",
     ],
+  },
+  "river-bend-patagonia": {
+    folder: "big-game/river-bend-patagonia",
+    hero: "hero/dji-0427-2-1.webp",
+    // Solo tiene The Hunting y Access.
+    sections: ["the-hunting/img-7567.webp", "the-access/img-3346.webp"],
   },
 };
 

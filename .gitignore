@@ -50,3 +50,5 @@ CLAUDE.md
 
 # salida del procesado de fotos del equipo (se sube a Vercel Blob)
 /.team-out/
+# salida del procesado de fotos de lodges/experiencias (se sube a Vercel Blob)
+/.media-out/

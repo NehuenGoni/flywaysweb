@@ -356,8 +356,7 @@ const lodgeData: Lodge[] = [
       payment: PAYMENT_TERMS,
     },
   },
-  // TODO(client): fotos de river-bend-patagonia (hero + secciones). Falta
-  // también: descripción de la casa (The Lodging: habitaciones/capacidad),
+  // TODO(client): falta descripción de la casa (The Lodging: habitaciones/capacidad),
   // The Service, temporadas (stag/quail/trout), condiciones de pago, y
   // confirmar especies (la ficha solo dice Red Stag) y ubicación exacta.
   {
