@@ -31,7 +31,8 @@ const members: TeamMember[] = teamPhotos.map((p) => ({
   src: `${TEAM_BASE}/${p.color ? "color/" : ""}${p.slug}.webp`,
 }));
 
-export const owners = members.filter((m) => /^owner\b/i.test(m.role));
+/** Owners y founder se muestran destacados (más grandes), arriba de los grupos. */
+export const owners = members.filter((m) => /\b(owner|founder)\b/i.test(m.role));
 
 export const teamGroups: TeamGroup[] = groupRules
   .map(({ id, title, role }) => ({

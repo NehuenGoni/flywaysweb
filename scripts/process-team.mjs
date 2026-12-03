@@ -29,8 +29,17 @@ if (!input) {
   process.exit(1);
 }
 
-/** Los owners se muestran más grandes, así que llevan más resolución. */
-const OWNER_ROLE = /^owner\b/i;
+/** Owners y founder se muestran más grandes, así que llevan más resolución (ver owners en team.ts). */
+const OWNER_ROLE = /\b(owner|founder)\b/i;
+
+/**
+ * Personas cuya foto ya subida a Blob se reemplazó por otra: el archivo lleva
+ * un sufijo de versión para que la URL cambie y el CDN no siga sirviendo la
+ * anterior. Subir la versión nueva, no pisar la vieja.
+ * (juan-mansilla: la foto vieja era en realidad la de Tomas Ciprian.
+ *  alex-mitri: foto nueva de la tanda final del cliente.)
+ */
+const PHOTO_VERSION = { "juan-mansilla": 2, "alex-mitri": 2 };
 const SIZE = { owner: [1280, 1600], team: [960, 1200] };
 const RATIO = 4 / 5;
 
@@ -95,7 +104,8 @@ for (const file of files) {
   const role = rawRole.replace(/_+$/, "").trim();
   // "_" = foto sin nombre: no muestra texto y su slug sale del orden.
   const name = rawName.trim() === "_" ? "" : rawName;
-  const slug = name ? slugify(name) : `team-${order}`;
+  const baseSlug = name ? slugify(name) : `team-${order}`;
+  const slug = PHOTO_VERSION[baseSlug] ? `${baseSlug}-v${PHOTO_VERSION[baseSlug]}` : baseSlug;
   if (slugs.has(slug)) throw new Error(`Slug repetido: ${slug} (${file})`);
   slugs.add(slug);
 
@@ -106,7 +116,7 @@ for (const file of files) {
   const { data: upright, info: meta } = await sharp(src).rotate().toBuffer({ resolveWithObject: true });
 
   // Mayor recorte 4:5 que entra en el original, centrado en el foco de la persona.
-  const [fx, fy] = FOCUS[slug] ?? DEFAULT_FOCUS;
+  const [fx, fy] = FOCUS[baseSlug] ?? DEFAULT_FOCUS;
   const wide = meta.width / meta.height > RATIO;
   const cropW = wide ? Math.round(meta.height * RATIO) : meta.width;
   const cropH = wide ? meta.height : Math.round(meta.width / RATIO);
