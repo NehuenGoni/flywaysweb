@@ -3,9 +3,16 @@
  *
  *   node scripts/process-team.mjs "<carpeta con las fotos originales>"
  *
- * Los originales se nombran "<orden>- <Nombre> - <Cargo>.<ext>". Genera:
- *   - .team-out/<slug>.webp          → subir a Blob bajo `team/`
+ * Los originales se nombran "<orden>- <Nombre> - <Cargo>.<ext>". Para una foto
+ * sin nombre (se muestra sin texto), el nombre es "_": "33- _ - Field Team.jpg";
+ * el cargo igual se usa para ubicarla en un grupo. Genera:
+ *   - .team-out/color/<slug>.webp    → fotos a color: subir a Blob bajo `team/color/`
+ *   - .team-out/<slug>.webp          → fotos en blanco y negro: ya están en Blob bajo `team/`
  *   - src/content/team-data.generated.ts → datos + blurDataURL para el sitio
+ *
+ * Color o blanco y negro se detecta solo, mirando la saturación de la foto.
+ * Las de color van a otra carpeta de Blob para que la URL cambie y el CDN no
+ * siga sirviendo la versión vieja en blanco y negro.
  */
 import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -63,8 +70,19 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+/** True si la foto tiene color: compara los canales R, G y B en una miniatura. */
+async function hasColor(buf) {
+  const { data } = await sharp(buf).resize(48, 48, { fit: "inside" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let diff = 0;
+  for (let i = 0; i < data.length; i += 3) {
+    diff += Math.abs(data[i] - data[i + 1]) + Math.abs(data[i + 1] - data[i + 2]);
+  }
+  // B&N con viraje leve (JPEG/webp de celular) da < 8; una foto a color real, > 20.
+  return diff / (data.length / 3) > 15;
+}
+
 await rm(outDir, { recursive: true, force: true });
-await mkdir(outDir, { recursive: true });
+await mkdir(path.join(outDir, "color"), { recursive: true });
 
 const people = [];
 const slugs = new Set();
@@ -72,10 +90,12 @@ let before = 0;
 let after = 0;
 
 for (const file of files) {
-  const [, order, name, rawRole] = file.match(FILE_RE);
+  const [, order, rawName, rawRole] = file.match(FILE_RE);
   // Algunos nombres de archivo traen un "_" sobrante al final del cargo.
   const role = rawRole.replace(/_+$/, "").trim();
-  const slug = slugify(name);
+  // "_" = foto sin nombre: no muestra texto y su slug sale del orden.
+  const name = rawName.trim() === "_" ? "" : rawName;
+  const slug = name ? slugify(name) : `team-${order}`;
   if (slugs.has(slug)) throw new Error(`Slug repetido: ${slug} (${file})`);
   slugs.add(slug);
 
@@ -105,7 +125,8 @@ for (const file of files) {
 
   const blur = await sharp(buf.data).resize(16).webp({ quality: 40 }).toBuffer();
 
-  await writeFile(path.join(outDir, `${slug}.webp`), buf.data);
+  const color = await hasColor(buf.data);
+  await writeFile(path.join(outDir, color ? "color" : "", `${slug}.webp`), buf.data);
 
   const srcSize = (await stat(src)).size;
   before += srcSize;
@@ -114,7 +135,7 @@ for (const file of files) {
   // Debajo de ~700px de ancho el recorte ya no llena la card en pantallas 2x.
   const small = w < 700;
   console.log(
-    `${order.padStart(2)} ${name.padEnd(26)} ${`${meta.width}x${meta.height}`.padEnd(10)} → ` +
+    `${order.padStart(2)} ${(name || `(sin nombre) ${slug}`).padEnd(26)} ${color ? "color" : "b&n  "} ${`${meta.width}x${meta.height}`.padEnd(10)} → ` +
       `${`${buf.info.width}x${buf.info.height}`.padEnd(10)} ${kb(srcSize).padStart(8)} → ${kb(buf.data.length).padStart(7)}` +
       (small ? "   ⚠ origen chico, se verá blando" : ""),
   );
@@ -124,6 +145,7 @@ for (const file of files) {
     slug,
     name,
     role,
+    color,
     width: buf.info.width,
     height: buf.info.height,
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
@@ -136,8 +158,11 @@ const ts = `// Generado por scripts/process-team.mjs — no editar a mano.
 export interface TeamPhoto {
   order: number;
   slug: string;
+  /** Vacío = foto sin nombre (no muestra texto). */
   name: string;
   role: string;
+  /** true → vive en Blob bajo team/color/; false → bajo team/ (blanco y negro). */
+  color: boolean;
   width: number;
   height: number;
   blurDataURL: string;
@@ -148,4 +173,6 @@ export const teamPhotos: TeamPhoto[] = ${JSON.stringify(people, null, 2)};
 await writeFile(dataFile, ts);
 
 console.log(`\n${people.length} fotos · ${kb(before)} → ${kb(after)}`);
-console.log(`Subí el contenido de ${outDir} a Blob bajo "team/".`);
+const colorCount = people.filter((p) => p.color).length;
+console.log(`${colorCount} a color → subí ${path.join(outDir, "color")} a Blob bajo "team/color/".`);
+console.log(`${people.length - colorCount} en blanco y negro → ${outDir} (bajo "team/"; solo hace falta subir las nuevas).`);

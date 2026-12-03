@@ -1,9 +1,11 @@
 import { teamPhotos, type TeamPhoto } from "./team-data.generated";
 
 /**
- * Fotos del equipo. Viven en Vercel Blob bajo `team/<slug>.webp`; se generan
- * con `node scripts/process-team.mjs "<carpeta>"` (recorte 4:5 + webp +
- * blurDataURL) y el nombre y cargo salen del nombre del archivo original.
+ * Fotos del equipo. Viven en Vercel Blob: las a color bajo `team/color/<slug>.webp`
+ * y las que siguen en blanco y negro bajo `team/<slug>.webp`. Se generan con
+ * `node scripts/process-team.mjs "<carpeta>"` (recorte 4:5 + webp + blurDataURL,
+ * y detecta solo si es color); el nombre y cargo salen del nombre del archivo.
+ * Una foto sin nombre (`name: ""`) se muestra sin texto.
  */
 export const TEAM_BASE = "https://pm7wtjb3rusbf6oi.public.blob.vercel-storage.com/team";
 
@@ -21,10 +23,13 @@ export interface TeamGroup {
 const groupRules: { id: string; title: string; role: RegExp }[] = [
   { id: "office", title: "Sales, operations & finance", role: /sales|operations|logistics|accounting|finance/i },
   { id: "lodges", title: "At the lodges", role: /host|chef|cook|housekeeper/i },
-  { id: "field", title: "In the field", role: /guide|groundkeeper/i },
+  { id: "field", title: "In the field", role: /guide|groundkeeper|field team/i },
 ];
 
-const members: TeamMember[] = teamPhotos.map((p) => ({ ...p, src: `${TEAM_BASE}/${p.slug}.webp` }));
+const members: TeamMember[] = teamPhotos.map((p) => ({
+  ...p,
+  src: `${TEAM_BASE}/${p.color ? "color/" : ""}${p.slug}.webp`,
+}));
 
 export const owners = members.filter((m) => /^owner\b/i.test(m.role));
 
