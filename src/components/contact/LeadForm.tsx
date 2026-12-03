@@ -14,7 +14,12 @@ import {
   type LeadFullInput,
   type LeadNewsletterInput,
 } from "@/lib/lead";
-import { trackLead, trackNewsletterSignup, type BusinessUnit } from "@/lib/analytics";
+import {
+  leadAnalyticsContext,
+  trackLead,
+  trackNewsletterSignup,
+  type BusinessUnit,
+} from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { countries } from "@/data/countries";
 import { subdivisionsByCountry } from "@/data/subdivisions";
@@ -455,20 +460,19 @@ function FullForm({
     try {
       await postLead({ ...data, source: pathname });
       setSubmitted(true);
+      const leadContext = leadAnalyticsContext(data.experienceOfInterest, { businessUnit, experience });
       trackLead({
         source: pathname,
         variant: "full",
         newsletterOptIn: data.subscribeNewsletter,
-        businessUnit,
-        experience,
+        ...leadContext,
       });
       if (data.subscribeNewsletter) {
         trackNewsletterSignup({
           formName: "Main Contact Form",
           signupMethod: "lead_form_checkbox",
           source: pathname,
-          businessUnit,
-          experience,
+          ...leadContext,
         });
       }
     } catch {

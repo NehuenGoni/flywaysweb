@@ -54,6 +54,24 @@ export function businessUnitForExperienceIcon(icon: ExperienceIconName): Busines
   return icon === "fish" ? "Fishing" : "Hunting";
 }
 
+/** Experiencias del diccionario de marketing (= navLabel de cada experiencia). */
+const EXPERIENCES = ["Dove Hunting", "Mixed Bag", "Big Game", "Fly Fishing", "Beyond the Hunt"] as const;
+
+/**
+ * business_unit/experience de un lead a partir de la opción "Experience of
+ * interest" que eligió el usuario en el formulario. Si eligió "Not sure yet"
+ * (o el formulario no tiene el campo), se usa el contexto de la página donde
+ * está el formulario; si tampoco hay contexto, no se envían.
+ */
+export function leadAnalyticsContext(
+  experienceOfInterest: string | undefined,
+  fallback: { businessUnit?: BusinessUnit; experience?: string },
+): { businessUnit?: BusinessUnit; experience?: string } {
+  const chosen = EXPERIENCES.find((e) => e === experienceOfInterest);
+  if (!chosen) return fallback;
+  return { experience: chosen, businessUnit: chosen === "Fly Fishing" ? "Fishing" : "Hunting" };
+}
+
 function contextParams(context: AnalyticsContext) {
   return {
     page_type: context.pageType,

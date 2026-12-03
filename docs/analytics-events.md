@@ -58,6 +58,15 @@ como `business_unit: "Hunting"` para no fragmentar los eventos de GA4 en una
 tercera unidad de negocio no contemplada en la guía original de marketing.
 **Confirmar con marketing** antes de que la agencia arme triggers sobre esto.
 
+**`business_unit` / `experience` en `generate_lead`**: salen de la opción
+"Experience of interest" que elige el usuario en el formulario (campo
+obligatorio; sus valores coinciden con el diccionario). `Fly Fishing` →
+`Fishing`, el resto → `Hunting`. Si elige `Not sure yet`, se usa el contexto
+de la página (experiencia/lodge) donde está el formulario; si tampoco hay
+contexto (ej. home), esos dos parámetros no se envían. El `newsletter_signup`
+que sale del checkbox del mismo formulario usa los mismos valores. Ver
+`leadAnalyticsContext` en `src/lib/analytics.ts`.
+
 `page_type` se deriva automáticamente de la ruta actual
 (`pageTypeFromPathname` en `src/lib/analytics.ts`); no hace falta pasarlo a
 mano salvo en `generate_lead` y `view_experience`, que usan un valor fijo.
