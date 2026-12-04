@@ -78,10 +78,10 @@ export const teamPhotos: TeamPhoto[] = [
     "slug": "mili-recalde",
     "name": "Mili Recalde",
     "role": "Sales & Operations",
-    "color": false,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaQAANGKCt5pFUAD7nJlNCjEId3NwtWYvEQAgekOHzCT24jzJL+5wGAEgQFPAxBeWOWCpFeWY6+QX7305WNkTUGwt210VpFbANA8z+2Uyn9X/y+3vKOYHC/FFeufN3bTDw+3aSUwAAA=="
+    "color": true,
+    "width": 763,
+    "height": 954,
+    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdIKnBuXvlS0TPgZfAAPXVIYElF/YROulxLavQNp/AcQCqgaCZdULLwYsmeO1dC9YDq/0b2+JC8z+tcZfdXhZkFP4ZDRrRrU2vSmQXW996ZS/W8ThqfJl8WXf1s/h/22QAsgmmzJv3mcJhBpAA"
   },
   {
     "order": 8,
@@ -312,145 +312,5 @@ export const teamPhotos: TeamPhoto[] = [
     "width": 960,
     "height": 1200,
     "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZQCdK78TgAweQmkh8IC+qgAA+lCdcOVxghZDFqAEG8ivyjxj6S69o3f8DE8isBGnvwGL9/pseSgfdsq7HoDBaeT9dvRoH1p0zVFd0FG9vovkx+G1Dxi2LvmEUD80nCy3AAAA"
-  },
-  {
-    "order": 33,
-    "slug": "team-33",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOkJ8WAAHuLT7UTigP7AADzxpTXkrla6+GGPrSyWhHzPKAYFFmiC0gaNcOOd36f2W6h053Q6FtnW4hSpw5I//d3kdDW67eB9t64gGy45FlNmfKoinuCoaAAAA=="
-  },
-  {
-    "order": 34,
-    "slug": "team-34",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUAA0SBRLQOnySfFkAPxew26YB2lTain8MhMSR1WX/NftsMtPTyhwgMovWgzFy/v7u1B8T8pXiwer0Jv2wTn6eO7QzON2yFEIOa55JswO6eTaTTk55R1AFWu25sjj/pCm4Tcz4HgGDUAAAA=="
-  },
-  {
-    "order": 35,
-    "slug": "team-35",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgAuDanuOeP2Ff+gAA/ldyclC1UdkiHZI+llhNSmTLiebtaleYIsT1n3vvde5hZufyqjPAIFzuQKnQ18npm9MD6iR9L54OYsQfVJI3Wf7jFxG3Zh9rmTF8cT7jjtceSjqRjdblGeCHUZzxEBen/LDgAA=="
-  },
-  {
-    "order": 36,
-    "slug": "team-36",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUABRhb/XGQxe7cAA27hNZTp/unbtrEiizFuMj32BSdi083FHXBRePPf6AoLcCTq3Na/yNbEwZgS51ndbhhNeEhs1trJwAA=="
-  },
-  {
-    "order": 37,
-    "slug": "team-37",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdABD3NIBa9prTeAAAyuDmZTF7w7XNFFoF6dkTm00xZkzkPH2uyKEDAMZSODCfht+YRCIca3sMvj4GsJH4bPPTzF8mrB7kVFTFNYjT/gAA"
-  },
-  {
-    "order": 38,
-    "slug": "team-38",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC06BGR7fWTAAD6bzXf5xJPIn1ZV7thzjgoo3OPD6E6PQIKWkbi9b5hYqWgGRQX8lATOytR2o4ABrExYR/CJbI9gxx8L8xvEr4PQzHLTBAQJoAAAA=="
-  },
-  {
-    "order": 39,
-    "slug": "team-39",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoN4AeYBqAADkFAYWF5gcKZ/FeAA/R+SrzXJq2UWBTTLqQEFK74Nn3CufXeC+JNgoDsbSLpnlv85GYzlUq/TmRjGLAVZEfj0RbPqJXqNneC4XtWNvF/6jX+D1v3lL9Vt3qw2pUhr4FCvFnAA"
-  },
-  {
-    "order": 40,
-    "slug": "team-40",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwBV0ALZixGuRQpMhGAA8v8EXjpU8dVW7InY8zWn8CDM/e7ppiSx1MJk9HRiO7wN6piwzW8LnxdYQeT5PAejatsQyBa9TuMDwDwcULW5CaTO3sWwGgzAegz0tUaydahijYNNZYPSAAAA"
-  },
-  {
-    "order": 41,
-    "slug": "team-41",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdISADip8hNRSKQjs5UAC7GvxSkDifY9MXh1K/F8IZE3Q6UfFyIMtFpcc0PuYc9D69+KzWpE+LacIV93tk/lzwvfgIv3NXeQg/eyEeUpn9U7Yj8gAA"
-  },
-  {
-    "order": 42,
-    "slug": "team-42",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUABk6cLs20SosA3UAPHmfgyuWLaypKJb1ONvTOU5YgOIl8hrBNzRPOYqXvoBFCQWp44xyrw9suIvCL/IMFiOB/V0QyqhMcJ2hJj/5S6At4htjkPQccrERVsyImZ4yr7GorxmtcV8bqiRC8HlG60FuAAA"
-  },
-  {
-    "order": 43,
-    "slug": "team-43",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBWEERhQ6Bam5a85D8xr6SAAyemKjECepsjUK02BNGRPOBOozDLCyY7KRA+y17Yo5Qo5OlaAVFaVfuPqm70pJAGUqAradZnXCcUQI5EspdtuxQWGZykQqGGdjbol7+gVlg9IAAA="
-  },
-  {
-    "order": 44,
-    "slug": "team-44",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgAeDHOKv+xKAA9X6WooyALQfXfVbu2Bp+Sd7+3/GEtLBQgyioBgFEIhF19EIPI2Sj07m0fsa+bTaw90YU3HxZk8eeB1caBmhMY4XK4W9JkiW55MfG659uL1SSy9y71/V0/yXXaAAA"
-  },
-  {
-    "order": 45,
-    "slug": "team-45",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoJYBFgAEJ1ttOZm7RPYGFgA/Spo2x+c4x1TE1fsU3T73P0/b2bxDJYdxvhHp9gcLb9pSso2wFs36ezo2wF9DLre89Hjad7Ncyz37sxk7SP6gDuaqAO5xB7rDEb+yb5HYMubL7IAAAA="
-  },
-  {
-    "order": 46,
-    "slug": "team-46",
-    "name": "",
-    "role": "Field Team",
-    "color": true,
-    "width": 960,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdMoACc/u/71xYdkzo1uAA3NH3uhfcBEBHicHio9tCydnkVtjWw14CUpk0eNsERU5/CeqxkQXWWXaK0LcauZ9qd0My5bhLH/GepiybH+HeEUCeDJEzfcppNgAA"
   }
 ];
