@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Schedule a call, send a message, or email FlyWays Argentina. A real person replies — no bots, no queues.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

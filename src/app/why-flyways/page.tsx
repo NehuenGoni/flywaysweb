@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Why Flyways",
   description:
     "Twenty years, owner-run, Orvis Endorsed and Beretta certified. Why hunters choose FlyWays over the bigger operators — and book again before they leave.",
+  alternates: { canonical: "/why-flyways" },
 };
 
 export default function WhyFlywaysPage() {

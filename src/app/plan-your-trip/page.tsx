@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "Plan your trip",
   description:
     "When to come, which lodge fits you, and how to get to Córdoba. Everything you need to plan a FlyWays dove hunting trip.",
+  alternates: { canonical: "/plan-your-trip" },
 };
 
 export default function PlanYourTripPage() {

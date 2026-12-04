@@ -7,6 +7,9 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
+  description:
+    "Terms of using the FlyWays Argentina website and booking a hunting or fishing trip with us, including deposit, cancellation and payment policy.",
+  alternates: { canonical: "/terms" },
 };
 
 /**

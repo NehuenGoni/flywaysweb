@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Newsletter",
   description:
     "Subscribe to receive exclusive deals, seasonal promotions, trip availability, and the latest news from FlyWays Argentina.",
+  alternates: { canonical: "/why-flyways/newsletter" },
 };
 
 export default function NewsletterPage() {

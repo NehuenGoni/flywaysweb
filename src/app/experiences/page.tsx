@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Experiences",
   description:
     "Choose your experience: Córdoba dove hunting, Argentina mixed bag, Patagonia fly fishing or big game — all run to the FlyWays standard.",
+  alternates: { canonical: "/experiences" },
 };
 
 export default function ExperiencesPage() {

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Schedule a Call",
   description:
     "Tell us about your trip and a real person at FlyWays will call or email you back — no bots, no queues.",
+  alternates: { canonical: "/schedule-a-call" },
 };
 
 /**

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { Endorsements } from "@/components/home/Endorsements";
@@ -7,6 +8,12 @@ import { Section, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Prose } from "@/components/ui/Prose";
 import { LeadSection } from "@/components/sections/LeadSection";
+
+// Title and description come from the root layout's defaults; the home
+// only adds its canonical.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // The stats strip depends on today's date; re-render hourly so the counter
 // advances without a redeploy.

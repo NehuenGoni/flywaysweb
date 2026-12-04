@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Rates",
   description:
     "FlyWays rates by lodge — published pricing where available, and a quote on request for the rest.",
+  alternates: { canonical: "/rates" },
 };
 
 /**

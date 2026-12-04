@@ -7,6 +7,9 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  description:
+    "How FlyWays Argentina collects, uses and protects the information you share through our contact forms, newsletter sign-ups and site analytics.",
+  alternates: { canonical: "/privacy" },
 };
 
 /**
