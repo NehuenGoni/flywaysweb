@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,12 +8,12 @@ import { TeamSection } from "@/components/team/TeamSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Why Flyways",
   description:
     "Twenty years, owner-run, Orvis Endorsed and Beretta certified. Why hunters choose FlyWays over the bigger operators — and book again before they leave.",
-  alternates: { canonical: "/why-flyways" },
-};
+  path: "/why-flyways",
+});
 
 export default function WhyFlywaysPage() {
   return (

@@ -26,12 +26,27 @@ const shared = {
   recaptchaToken: z.string().optional(),
 };
 
+/**
+ * Label of the SMS opt-in checkbox. Kept in one place because the lead
+ * records this exact text as proof of what the person agreed to: changing
+ * it here changes both the form and that record.
+ */
+export const SMS_CONSENT_TEXT =
+  "I agree to receive text messages from FlyWays. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. You can unsubscribe at any time by replying STOP.";
+
+/**
+ * SMS opt-in: its own checkbox, unchecked by default and never required to
+ * submit (consent to texts can't be bundled with sending the form).
+ */
+const smsConsent = z.boolean().optional();
+
 export const leadCompactSchema = z.object({
   variant: z.literal("compact"),
   name: z.string().min(2, "Please enter your name"),
   phone: z.string().min(1, "Please enter a phone number"),
   preferPhoneCall: z.boolean().optional(),
   subscribeNewsletter: z.boolean().optional(),
+  smsConsent,
   ...shared,
 });
 
@@ -64,6 +79,7 @@ export const leadFullSchema = z.object({
   // Opt-in, not a submit gate — the client's document lists this as an
   // optional checkbox that only controls whether we email the lead.
   agreeContact: z.boolean().optional(),
+  smsConsent,
   ...shared,
 });
 
@@ -99,10 +115,22 @@ export type NormalizedLead = {
   experienceOfInterest?: string;
   /** True for the newsletter pop-up — tags the CRM lead accordingly. */
   isNewsletterSignup?: boolean;
+  /** True only when the person checked the SMS opt-in box. */
+  smsConsent?: boolean;
   /** Human-readable free text — trip context, consent, everything that
    *  doesn't map to a first-class CRM field. */
   description: string;
 };
+
+/**
+ * Record of the SMS opt-in for the CRM: yes/no, and on yes, when, where and
+ * the exact text agreed to (what a carrier or TCPA dispute asks for).
+ */
+function smsConsentLine(consent: boolean | undefined, source: string | undefined): string {
+  if (!consent) return "SMS consent: No";
+  const where = source ? ` on ${source}` : "";
+  return `SMS consent: Yes — checked the opt-in box${where} at ${new Date().toISOString()}. Text agreed to: "${SMS_CONSENT_TEXT}"`;
+}
 
 /** Collapse any variant into one shape for delivery (Odoo / logs). */
 export function normalizeLead(lead: LeadInput): NormalizedLead {
@@ -111,6 +139,7 @@ export function normalizeLead(lead: LeadInput): NormalizedLead {
       "Submitted via the short contact form.",
       lead.preferPhoneCall ? "Prefers a phone call." : null,
       `Newsletter: ${lead.subscribeNewsletter ? "Yes" : "No"}`,
+      smsConsentLine(lead.smsConsent, lead.source),
     ].filter((line): line is string => Boolean(line));
 
     return {
@@ -119,6 +148,7 @@ export function normalizeLead(lead: LeadInput): NormalizedLead {
       phone: lead.phone,
       variant: lead.variant,
       source: lead.source,
+      smsConsent: lead.smsConsent === true,
       description: lines.join("\n"),
     };
   }
@@ -144,9 +174,11 @@ export function normalizeLead(lead: LeadInput): NormalizedLead {
     lead.agreeContact
       ? "Agreed to be contacted by FlyWays via email."
       : "Did NOT check the email-contact opt-in.",
+    smsConsentLine(lead.smsConsent, lead.source),
   ].filter((line): line is string => Boolean(line));
 
   return {
+    smsConsent: lead.smsConsent === true,
     contactName: `${lead.firstName} ${lead.lastName}`.trim(),
     email: lead.email,
     phone: lead.phone,

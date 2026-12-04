@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,12 +8,12 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { lodges, experienceForLodge } from "@/content/index";
 import { businessUnitForExperienceIcon } from "@/lib/analytics";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Rates",
   description:
     "FlyWays rates by lodge — published pricing where available, and a quote on request for the rest.",
-  alternates: { canonical: "/rates" },
-};
+  path: "/rates",
+});
 
 /**
  * Derived entirely from lodge content already in the repo — no new client

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
     "Terms of using the FlyWays Argentina website and booking a hunting or fishing trip with us, including deposit, cancellation and payment policy.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 /**
  * Placeholder copy — the client's legal team needs to review and provide

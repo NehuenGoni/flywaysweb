@@ -10,6 +10,7 @@ import {
   leadFullSchema,
   leadNewsletterSchema,
   experienceOfInterestOptions,
+  SMS_CONSENT_TEXT,
   type LeadCompactInput,
   type LeadFullInput,
   type LeadNewsletterInput,
@@ -171,7 +172,12 @@ function CompactForm({
     setError,
   } = useForm<LeadCompactInput>({
     resolver: zodResolver(leadCompactSchema),
-    defaultValues: { variant: "compact", preferPhoneCall: false, subscribeNewsletter: true },
+    defaultValues: {
+      variant: "compact",
+      preferPhoneCall: false,
+      subscribeNewsletter: true,
+      smsConsent: false,
+    },
   });
 
   const { dark, labelCls, inputCls, errorCls, checkboxCls, checkboxLabelCls } = toneClasses(
@@ -267,6 +273,12 @@ function CompactForm({
                   Keep me posted with FlyWays trips and openings (newsletter)
                 </span>
               </label>
+
+              <SmsConsentCheckbox
+                checkboxCls={checkboxCls}
+                checkboxLabelCls={checkboxLabelCls}
+                {...register("smsConsent")}
+              />
             </div>
 
             {/* Honeypot — visually hidden, not for humans */}
@@ -445,6 +457,7 @@ function FullForm({
       preferPhoneCall: false,
       subscribeNewsletter: true,
       agreeContact: false,
+      smsConsent: false,
       ...(experience &&
       (experienceOfInterestOptions as readonly string[]).includes(experience)
         ? { experienceOfInterest: experience as LeadFullInput["experienceOfInterest"] }
@@ -648,6 +661,12 @@ function FullForm({
                   unsubscribe link in the emails.
                 </span>
               </label>
+
+              <SmsConsentCheckbox
+                checkboxCls={checkboxCls}
+                checkboxLabelCls={checkboxLabelCls}
+                {...register("smsConsent")}
+              />
             </div>
 
             {/* Honeypot — visually hidden, not for humans */}
@@ -659,16 +678,10 @@ function FullForm({
             </div>
 
             <div className="sm:col-span-2">
-              <p className={cn("text-xs leading-relaxed", dark ? "text-paper/55" : "text-ink/50")}>
-                By submitting this form and signing up for text, you consent to receive text
-                messages from FlyWays. Consent is not a condition of purchase. Message frequency
-                varies. Message and data rates may apply. You can unsubscribe at any time by
-                replying STOP.
-              </p>
               {errors.root && (
-                <p className={cn("mt-3 text-sm", errorCls)}>{errors.root.message}</p>
+                <p className={cn("mb-3 text-sm", errorCls)}>{errors.root.message}</p>
               )}
-              <button type="submit" disabled={isSubmitting} className={cn(submitButtonCls(dark), "mt-4")}>
+              <button type="submit" disabled={isSubmitting} className={submitButtonCls(dark)}>
                 {isSubmitting ? "Sending…" : "SUBMIT"}
               </button>
               <p className={cn("mt-3 text-xs", dark ? "text-paper/45" : "text-ink/40")}>
@@ -689,6 +702,31 @@ function FullForm({
 }
 
 /* ------------------------------------------------------------------ shared */
+
+/**
+ * SMS opt-in, separate from submitting: unchecked by default and never
+ * required. The label is SMS_CONSENT_TEXT, the same text the CRM lead
+ * records when it's checked. Takes react-hook-form's register() props
+ * (React 19 passes `ref` through as a regular prop).
+ */
+function SmsConsentCheckbox({
+  checkboxCls,
+  checkboxLabelCls,
+  ...inputProps
+}: React.ComponentProps<"input"> & { checkboxCls: string; checkboxLabelCls: string }) {
+  return (
+    <label className="flex items-start gap-2.5">
+      <input type="checkbox" className={checkboxCls} {...inputProps} />
+      <span className={checkboxLabelCls}>
+        {SMS_CONSENT_TEXT}{" "}
+        <a href="/privacy" className="underline hover:no-underline">
+          Privacy Policy
+        </a>
+        .
+      </span>
+    </label>
+  );
+}
 
 /**
  * Labeled form field. Fields are required by default (they mirror the zod

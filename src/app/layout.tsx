@@ -7,6 +7,7 @@ import { LeadPopup } from "@/components/contact/LeadPopup";
 import { ScheduleCallProvider } from "@/components/contact/ScheduleCallContext";
 import { ScheduleCallModal } from "@/components/contact/ScheduleCallModal";
 import { siteConfig } from "@/data/site";
+import { sharedOpenGraph } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.shortName}`,
   },
   description: siteConfig.description,
+  // Home and any page without its own metadata. Pages build theirs with
+  // pageMetadata() (src/lib/metadata.ts), which replaces this block.
   openGraph: {
-    type: "website",
-    siteName: siteConfig.name,
+    ...sharedOpenGraph,
     title: `${siteConfig.name} — Córdoba Dove Hunting`,
     description: siteConfig.description,
     url: siteConfig.url,

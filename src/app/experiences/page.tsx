@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,12 +8,12 @@ import { BeyondHunting } from "@/components/sections/BeyondHunting";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { experiences } from "@/content/experiences";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experiences",
   description:
     "Choose your experience: Córdoba dove hunting, Argentina mixed bag, Patagonia fly fishing or big game — all run to the FlyWays standard.",
-  alternates: { canonical: "/experiences" },
-};
+  path: "/experiences",
+});
 
 export default function ExperiencesPage() {
   return (

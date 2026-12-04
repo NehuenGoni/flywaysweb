@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -35,14 +36,12 @@ export async function generateMetadata({
   const experience = getExperience(slug);
   if (!experience) return {};
   return {
-    title: experience.metaTitle,
-    description: experience.metaDescription,
-    alternates: { canonical: `/experiences/${experience.slug}` },
-    openGraph: {
+    ...pageMetadata({
       title: experience.metaTitle,
       description: experience.metaDescription,
-      url: `/experiences/${experience.slug}`,
-    },
+      path: `/experiences/${experience.slug}`,
+      titleIncludesBrand: true,
+    }),
     ...(experience.status === "placeholder" && { robots: { index: false, follow: true } }),
   };
 }

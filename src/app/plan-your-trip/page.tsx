@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,12 +19,12 @@ const seasonColumns: SeasonColumn[] = [
   { id: "regular", name: "Regular Season", window: "Apr 1 – Dec 31", summary: "Corn and soy bean harvesting season" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Plan your trip",
   description:
     "When to come, which lodge fits you, and how to get to Córdoba. Everything you need to plan a FlyWays dove hunting trip.",
-  alternates: { canonical: "/plan-your-trip" },
-};
+  path: "/plan-your-trip",
+});
 
 export default function PlanYourTripPage() {
   const doveExperience = getExperience("dove-hunting-cordoba");

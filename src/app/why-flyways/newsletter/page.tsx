@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadForm } from "@/components/contact/LeadForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Newsletter",
   description:
     "Subscribe to receive exclusive deals, seasonal promotions, trip availability, and the latest news from FlyWays Argentina.",
-  alternates: { canonical: "/why-flyways/newsletter" },
-};
+  path: "/why-flyways/newsletter",
+});
 
 export default function NewsletterPage() {
   return (

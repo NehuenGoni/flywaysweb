@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -6,12 +7,12 @@ import { LodgeCard } from "@/components/lodge/LodgeCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { lodgeGroups } from "@/content/index";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Lodges",
   description:
     "Every FlyWays lodge, grouped by experience: dove hunting in Córdoba, mixed bag in Buenos Aires, big game in Córdoba, La Pampa and Patagonia.",
-  alternates: { canonical: "/lodges" },
-};
+  path: "/lodges",
+});
 
 export default function LodgesPage() {
   const groups = lodgeGroups();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, Eyebrow } from "@/components/ui/Section";
@@ -37,10 +38,7 @@ export async function generateMetadata({
   const title = experience ? `${lodge.name} — ${experience.navLabel}` : lodge.name;
   const description = `${lodge.name}: ${lodge.heroSubhead}`;
   return {
-    title,
-    description,
-    alternates: { canonical: `/lodges/${lodge.slug}` },
-    openGraph: { title, description, url: `/lodges/${lodge.slug}` },
+    ...pageMetadata({ title, description, path: `/lodges/${lodge.slug}` }),
     ...(lodge.status === "placeholder" && { robots: { index: false, follow: true } }),
   };
 }

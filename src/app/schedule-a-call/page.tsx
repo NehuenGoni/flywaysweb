@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -6,12 +7,12 @@ import { LeadForm } from "@/components/contact/LeadForm";
 import { ContactChannelLink } from "@/components/ui/ContactChannelLink";
 import { siteConfig } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Schedule a Call",
   description:
     "Tell us about your trip and a real person at FlyWays will call or email you back — no bots, no queues.",
-  alternates: { canonical: "/schedule-a-call" },
-};
+  path: "/schedule-a-call",
+});
 
 /**
  * The linkable, indexable counterpart to the Schedule a Call modal (see

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Gallery } from "@/components/media/Gallery";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { galleryPhotoGroups } from "@/content/media";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Photo Gallery",
   description:
     "Photos from the field with FlyWays Argentina: dove hunting in Córdoba, mixed bag, big game and Patagonia fly fishing — the hunt, the people and the food.",
-  alternates: { canonical: "/gallery/photo" },
-};
+  path: "/gallery/photo",
+});
 
 export default function GalleryPhotoPage() {
   const groups = galleryPhotoGroups();

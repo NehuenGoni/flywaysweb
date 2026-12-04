@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,12 +10,12 @@ import { mainVideo, videos } from "@/content/videos";
 import { getExperience } from "@/content/index";
 import { withVimeoMeta } from "@/lib/vimeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Video Gallery",
   description:
     "Watch FlyWays Argentina in the field: our lodges in Córdoba, mixed bag in Buenos Aires, big game in La Pampa and fly fishing in Patagonia.",
-  alternates: { canonical: "/gallery/video" },
-};
+  path: "/gallery/video",
+});
 
 export default async function GalleryVideoPage() {
   const [main, ...rest] = await Promise.all([mainVideo, ...videos].map(withVimeoMeta));
