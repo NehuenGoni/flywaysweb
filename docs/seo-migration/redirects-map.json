@@ -2,212 +2,68 @@
   "$schema_notes": "Fuente única de verdad para la migración SEO de flyways.com. Consumido directamente por next.config.ts (ver generateRedirects()). 'status': 301 es documental para el equipo de analytics — Next.js sólo emite 307/308 vía redirects(); con permanent=true emite 308, que Google trata como equivalente a un 301 permanente a efectos de indexación y transferencia de link equity.",
   "redirects": [
     {
-      "old_url": "/rates.html",
-      "new_url": "/rates",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "El sitio nuevo ahora tiene /rates (derivada de las tarifas por lodge ya publicadas). Actualizado desde el destino provisional /lodges tras el documento final del cliente."
-    },
-    {
-      "old_url": "/trip-planning.html",
-      "new_url": "/plan-your-trip",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Mapeo directo, ya existe la página equivalente."
-    },
-    {
-      "old_url": "/book-now.html",
-      "new_url": "/schedule-a-call",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Schedule a Call pasó a tener su propia página dedicada (/schedule-a-call, también accesible como modal desde cualquier CTA). Actualizado desde el destino provisional /contact."
-    },
-    {
-      "old_url": "/photos.html",
-      "new_url": "/gallery/photo",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "El sitio nuevo ahora tiene /gallery/photo (shell noindex hasta que llegue la fotografía final). Actualizado desde el destino provisional home."
-    },
-    {
-      "old_url": "/photos/posta-del-norte-pictures.html",
-      "new_url": "/lodges/posta-del-norte",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Galería específica de una lodge → página de esa lodge."
-    },
-    {
-      "old_url": "/videos.html",
-      "new_url": "/gallery/video",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "El sitio nuevo ahora tiene /gallery/video (shell noindex hasta que llegue el video final). Actualizado desde el destino provisional home."
-    },
-    {
-      "old_url": "/other-activities.html",
-      "new_url": "/experiences/beyond-the-hunt",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "El sitio nuevo ahora tiene una experiencia 'Beyond the Hunt' que fusiona este contenido (golf, polo, estancias, bodega, etc.). Actualizado desde el destino provisional /why-flyways."
-    },
-    {
-      "old_url": "/reviews.html",
-      "new_url": "/",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Testimonios embebidos como sección de home, sin página ni anchor propio hoy. Considerar agregar #testimonials como anchor."
-    },
-    {
-      "old_url": "/about-us.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Mapeo directo — equipo/credenciales viven en why-flyways."
-    },
-    {
-      "old_url": "/articles.html",
-      "new_url": "/experiences/dove-hunting-cordoba",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "No existe sección de artículos en el sitio nuevo. El único artículo conocido es sobre caza en Córdoba; se usa como destino temático del índice."
-    },
-    {
-      "old_url": "/articles/shes-not-a-hunter-not-a-problem-in-cordoba.html",
-      "new_url": "/experiences/dove-hunting-cordoba",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Artículo individual sin página equivalente; redirige a la experiencia temáticamente más cercana."
-    },
-    {
-      "old_url": "/articles/:slug.html",
-      "new_url": "/experiences/dove-hunting-cordoba",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": true,
-      "notes": "Wildcard de seguridad para cualquier artículo no listado explícitamente arriba. Revisar manualmente si aparecen artículos con temática distinta a dove hunting."
-    },
-    {
-      "old_url": "/newsletter.html",
-      "new_url": "/why-flyways/newsletter",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "El sitio nuevo ahora tiene un formulario real de newsletter en /why-flyways/newsletter (mismo pop-up 'Join the FlyWays Community', como página). Actualizado desde el destino provisional home."
-    },
-    {
-      "old_url": "/calendar/",
-      "new_url": "/plan-your-trip",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Equivalente funcional más cercano: la herramienta de planificación de viaje."
-    },
-    {
-      "old_url": "/blog.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "No existe blog en el sitio nuevo. Índice redirige al storytelling de marca más cercano."
-    },
-    {
-      "old_url": "/hunting-friends-for-life/.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Post de blog conocido, sin página propia. Fallback temático."
-    },
-    {
-      "old_url": "/the-best-of-two-worlds/.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Post de blog conocido, sin página propia. Fallback temático."
-    },
-    {
-      "old_url": "/hope-you-like-it/.html",
-      "new_url": "/experiences/dove-hunting-cordoba",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Post sobre visita a Córdoba en enero — más cercano a la experiencia de dove hunting que a why-flyways."
-    },
-    {
-      "old_url": "/funny-stories-from-our-staff/.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Post de blog conocido, sin página propia. Fallback temático."
-    },
-    {
-      "old_url": "/new-updates-to-our-lodges-in-cordoba/.html",
-      "new_url": "/lodges",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Post sobre actualizaciones de las lodges — destino temático es el listado de lodges."
-    },
-    {
-      "old_url": "/:slug/.html",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": true,
-      "notes": "Wildcard de seguridad para cualquier post de blog no listado explícitamente arriba (patrón /slug/.html). Revisar manualmente el contenido real antes de confiar en el destino genérico."
-    },
-    {
-      "old_url": "/the-lodges/los-chanares",
-      "new_url": "/lodges/los-chanares",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Mismo slug, sólo cambia el prefijo de carpeta. Alta confianza."
-    },
-    {
-      "old_url": "/the-lodges/posta-del-norte",
-      "new_url": "/lodges/posta-del-norte",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Mismo slug, sólo cambia el prefijo de carpeta. Alta confianza."
-    },
-    {
-      "old_url": "/flyways-orvis-endorsement/",
-      "new_url": "/why-flyways",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "Las credenciales Orvis/Beretta viven en why-flyways (sección Recognition)."
-    },
-    {
-      "old_url": "/wp-content/uploads/2022/12/Posta-del-Norte-Prices-2023.pdf",
-      "new_url": "/docs/posta-del-norte-prices-2023.pdf",
-      "domain": "www.flyways.com",
-      "status": 301,
-      "pattern": false,
-      "notes": "PENDIENTE: subir el PDF real a public/docs/ antes del deploy — este redirect asume que el archivo existirá en esa ruta. Sin el archivo físico, el redirect apunta a un 404."
-    },
-    {
       "old_url": "/wingshooting",
       "new_url": "/experiences/mixed-bag",
       "domain": "landings.flyways.com",
       "status": 301,
       "pattern": false,
       "notes": "La landing describía un 'mixed bag overview', que corresponde a la experiencia mixed-bag en el sitio nuevo."
+    },
+    {
+      "old_url": "/wingshooting/index.html",
+      "new_url": "/experiences/mixed-bag",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: duplicado de /wingshooting en el sitio viejo (200 en vivo); mismo destino."
+    },
+    {
+      "old_url": "/wingshooting/los-chaares-book-now.html",
+      "new_url": "/lodges/los-chanares",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear landings.flyways.com en vivo: landing con 200 que no figuraba en el Excel. Mismo criterio que las '-book-now' confirmadas (→ página de la lodge si existe). (El slug viejo tiene el typo 'chaares'.)"
+    },
+    {
+      "old_url": "/wingshooting/posta-del-norte-book-now.html",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear landings.flyways.com en vivo: landing con 200 que no figuraba en el Excel. Mismo criterio que las '-book-now' confirmadas (→ página de la lodge si existe)."
+    },
+    {
+      "old_url": "/wingshooting/estancia-del-monte-book-now.html",
+      "new_url": "/lodges/estancia-del-monte",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear landings.flyways.com en vivo: landing con 200 que no figuraba en el Excel. Mismo criterio que las '-book-now' confirmadas (→ página de la lodge si existe)."
+    },
+    {
+      "old_url": "/wingshooting/estancia-santa-rita-book-now.html",
+      "new_url": "/lodges/estancia-santa-rita",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear landings.flyways.com en vivo: landing con 200 que no figuraba en el Excel. Mismo criterio que las '-book-now' confirmadas (→ página de la lodge si existe)."
+    },
+    {
+      "old_url": "/wingshooting/schedule-call.html",
+      "new_url": "/schedule-a-call",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear landings.flyways.com en vivo: landing con 200 que no figuraba en el Excel. Mismo destino que /book-now.html."
+    },
+    {
+      "old_url": "/big-game",
+      "new_url": "/experiences/big-game",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: /big-game da 200 en vivo (además de /big-game/index.html); mismo destino."
     },
     {
       "old_url": "/big-game/index.html",
@@ -282,6 +138,470 @@
       "notes": "ACTUALIZADO: mismo motivo que La Caridad — El Dorado Lodge ya no existe como entidad en el sitio nuevo."
     },
     {
+      "old_url": "/big-game/schedule-call.html",
+      "new_url": "/schedule-a-call",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: landing con 200 en vivo no listada en el Excel. Mismo destino que /book-now.html."
+    },
+    {
+      "old_url": "/flyfishing/schedule-call.html",
+      "new_url": "/schedule-a-call",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: landing con 200 en vivo no listada en el Excel. Mismo destino que /book-now.html."
+    },
+    {
+      "old_url": "/wingshooting/:path*",
+      "new_url": "/experiences/mixed-bag",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: red de seguridad de la sección (p. ej. /wingshooting/thank-you.html, 200 en vivo). Va después de las reglas específicas."
+    },
+    {
+      "old_url": "/big-game/:path*",
+      "new_url": "/experiences/big-game",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: red de seguridad de la sección (p. ej. /big-game/thank-you.html, 200 en vivo)."
+    },
+    {
+      "old_url": "/flyfishing/:path*",
+      "new_url": "/experiences/fly-fishing-patagonia",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: red de seguridad de la sección (p. ej. /flyfishing/thank-you.html, 200 en vivo)."
+    },
+    {
+      "old_url": "/:path*",
+      "new_url": "/",
+      "domain": "landings.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: catch-all del subdominio. Sin esta regla, cualquier otra URL de landings.flyways.com serviría el sitio nuevo bajo ese host (contenido duplicado). Debe ser la última regla de landings."
+    },
+    {
+      "old_url": "/rates.html",
+      "new_url": "/rates",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "El sitio nuevo ahora tiene /rates (derivada de las tarifas por lodge ya publicadas). Actualizado desde el destino provisional /lodges tras el documento final del cliente."
+    },
+    {
+      "old_url": "/trip-planning.html",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Mapeo directo, ya existe la página equivalente."
+    },
+    {
+      "old_url": "/book-now.html",
+      "new_url": "/schedule-a-call",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Schedule a Call pasó a tener su propia página dedicada (/schedule-a-call, también accesible como modal desde cualquier CTA). Actualizado desde el destino provisional /contact."
+    },
+    {
+      "old_url": "/photos.html",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "El sitio nuevo ahora tiene /gallery/photo (shell noindex hasta que llegue la fotografía final). Actualizado desde el destino provisional home."
+    },
+    {
+      "old_url": "/photos/posta-del-norte-pictures.html",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Galería específica de una lodge → página de esa lodge."
+    },
+    {
+      "old_url": "/photos/general-pictures.html",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Galería general → galería de fotos."
+    },
+    {
+      "old_url": "/photos/los-chanares-pictures.html",
+      "new_url": "/lodges/los-chanares",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Galería de una lodge → página de esa lodge."
+    },
+    {
+      "old_url": "/photos/sierra-brava-pictures.html",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Sierra Brava no tiene página en el sitio nuevo (ya daba 404 en el sitio viejo)."
+    },
+    {
+      "old_url": "/photos/sunflower-shooting-pictures.html",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Galería temática → galería de fotos."
+    },
+    {
+      "old_url": "/photos/los-chanares-pictures",
+      "new_url": "/lodges/los-chanares",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión que WordPress resolvía con 301 a la versión .html; mismo destino confirmado."
+    },
+    {
+      "old_url": "/photos/posta-del-norte-pictures",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión que WordPress resolvía con 301 a la versión .html; mismo destino confirmado."
+    },
+    {
+      "old_url": "/photos/:path*",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: red de seguridad para cualquier otra galería vieja bajo /photos (con o sin .html, p. ej. /photos/sunflower-pictures). Va después de las reglas específicas de /photos/*."
+    },
+    {
+      "old_url": "/videos.html",
+      "new_url": "/gallery/video",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "El sitio nuevo ahora tiene /gallery/video (shell noindex hasta que llegue el video final). Actualizado desde el destino provisional home."
+    },
+    {
+      "old_url": "/other-activities.html",
+      "new_url": "/experiences/beyond-the-hunt",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "El sitio nuevo ahora tiene una experiencia 'Beyond the Hunt' que fusiona este contenido (golf, polo, estancias, bodega, etc.). Actualizado desde el destino provisional /why-flyways."
+    },
+    {
+      "old_url": "/reviews.html",
+      "new_url": "/",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Testimonios embebidos como sección de home, sin página ni anchor propio hoy. Considerar agregar #testimonials como anchor."
+    },
+    {
+      "old_url": "/about-us.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Mapeo directo — equipo/credenciales viven en why-flyways."
+    },
+    {
+      "old_url": "/articles.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "No existe sección de artículos en el sitio nuevo. El único artículo conocido es sobre caza en Córdoba; se usa como destino temático del índice."
+    },
+    {
+      "old_url": "/articles/shes-not-a-hunter-not-a-problem-in-cordoba.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Artículo individual sin página equivalente; redirige a la experiencia temáticamente más cercana."
+    },
+    {
+      "old_url": "/articles/:slug.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "Wildcard de seguridad para cualquier artículo no listado explícitamente arriba. Revisar manualmente si aparecen artículos con temática distinta a dove hunting."
+    },
+    {
+      "old_url": "/newsletter.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "El sitio nuevo ahora tiene un formulario real de newsletter en /why-flyways/newsletter (mismo pop-up 'Join the FlyWays Community', como página). Actualizado desde el destino provisional home."
+    },
+    {
+      "old_url": "/Newsletter/flyways-orvis-endorsement.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). El reconocimiento Orvis vive en The Flyways Standard (why-flyways). Debe ir antes del wildcard /Newsletter/:path*."
+    },
+    {
+      "old_url": "/Newsletter/june_2017/Newsletter-Flyways-June-2017.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-April-2017.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-December-2016.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-October-2016.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-August-2016.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-June-2016.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-March-2016.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/flyways-december-2015-newsletter.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/Newsletter-Flyways-April-2015.html",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Newsletter antiguo (en el sitemap) → página de newsletter."
+    },
+    {
+      "old_url": "/Newsletter/:path*",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: la página /newsletter.html del sitio vivo linkea además 10 newsletters en subcarpetas (2017–2023: october_2017, december_2017, march_2018, june_2019, december_2019, august_2021, june_2022, november_2022, december_2022, may_2023) que no estaban en el Excel. Mismo criterio confirmado para los newsletters antiguos; el wildcard también cubre cualquier otro no listado."
+    },
+    {
+      "old_url": "/calendar",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Equivalente funcional más cercano: la herramienta de planificación de viaje. Source sin barra final: Next quita la '/' final (308) antes de evaluar redirects, así que '/calendar/' nunca matcheaba y terminaba en 404."
+    },
+    {
+      "old_url": "/blog.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "No existe blog en el sitio nuevo. Índice redirige al storytelling de marca más cercano."
+    },
+    {
+      "old_url": "/hunting-friends-for-life/.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Post de blog conocido, sin página propia. Fallback temático."
+    },
+    {
+      "old_url": "/the-best-of-two-worlds/.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Post de blog conocido, sin página propia. Fallback temático."
+    },
+    {
+      "old_url": "/hope-you-like-it/.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Post sobre visita a Córdoba en enero — más cercano a la experiencia de dove hunting que a why-flyways."
+    },
+    {
+      "old_url": "/funny-stories-from-our-staff/.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Post de blog conocido, sin página propia. Fallback temático."
+    },
+    {
+      "old_url": "/new-updates-to-our-lodges-in-cordoba/.html",
+      "new_url": "/lodges",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Post sobre actualizaciones de las lodges — destino temático es el listado de lodges."
+    },
+    {
+      "old_url": "/how-to-survive-high-volume-bird-shooting-in-south-america-by-book-your-hunt/.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Antes caía en la regla general /:slug/.html → /why-flyways; se pasa a la página temáticamente más cercana."
+    },
+    {
+      "old_url": "/top-10-hunting-safety-rules-when-shooting-doves-in-cordoba/.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Antes caía en la regla general /:slug/.html → /why-flyways; se pasa a la página temáticamente más cercana."
+    },
+    {
+      "old_url": "/argentina-shooting-for-uk-guns/.html",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Antes caía en la regla general /:slug/.html → /why-flyways; se pasa a la página temáticamente más cercana."
+    },
+    {
+      "old_url": "/world-class-argentina-dove-and-duck-shooting/.html",
+      "new_url": "/experiences/mixed-bag",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Antes caía en la regla general /:slug/.html → /why-flyways; se pasa a la página temáticamente más cercana."
+    },
+    {
+      "old_url": "/cordoba-for-the-non-shooter/.html",
+      "new_url": "/experiences/beyond-the-hunt",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Antes caía en la regla general /:slug/.html → /why-flyways; se pasa a la página temáticamente más cercana."
+    },
+    {
+      "old_url": "/blog.html/:path*",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026 tras rastrear flyways.com en vivo: no figuraba en el Excel. Destino por analogía con reglas confirmadas — validar con el cliente. Paginación del blog viejo (/blog.html/page/2 da 200 en vivo); mismo destino que /blog.html."
+    },
+    {
+      "old_url": "/:slug/.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "Wildcard de seguridad para cualquier post de blog no listado explícitamente arriba (patrón /slug/.html). Revisar manualmente el contenido real antes de confiar en el destino genérico."
+    },
+    {
+      "old_url": "/the-lodges/sierra-brava",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Figura en el sitemap pero ya da 404 en el sitio viejo; el sitio nuevo no tiene página de Sierra Brava."
+    },
+    {
+      "old_url": "/the-lodges/los-chanares",
+      "new_url": "/lodges/los-chanares",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Mismo slug, sólo cambia el prefijo de carpeta. Alta confianza."
+    },
+    {
+      "old_url": "/the-lodges/posta-del-norte",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Mismo slug, sólo cambia el prefijo de carpeta. Alta confianza."
+    },
+    {
+      "old_url": "/the-lodges",
+      "new_url": "/lodges",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear flyways.com en vivo: no figuraba en el Excel. Destino por analogía con reglas confirmadas — validar con el cliente. Índice de lodges del sitio viejo (200 en vivo)."
+    },
+    {
+      "old_url": "/the-lodges/:path*",
+      "new_url": "/lodges",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": true,
+      "notes": "AGREGADO dic-2026: red de seguridad para cualquier lodge vieja no listada arriba (debe ir después de las reglas específicas de /the-lodges/*)."
+    },
+    {
+      "old_url": "/flyways-orvis-endorsement",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Las credenciales Orvis/Beretta viven en why-flyways (sección Recognition). Source sin barra final: Next quita la '/' final (308) antes de evaluar redirects, así que '/flyways-orvis-endorsement/' nunca matcheaba y terminaba en 404."
+    },
+    {
+      "old_url": "/wp-content/uploads/2022/12/Posta-del-Norte-Prices-2023.pdf",
+      "new_url": "/rates",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado dic-2026: el PDF tenía precios 2023 desactualizados, así que en vez de publicarlo se redirige a /rates (tarifas vigentes). Antes apuntaba a /docs/posta-del-norte-prices-2023.pdf, que nunca existió (404)."
+    },
+    {
       "old_url": "/lodges/la-caridad",
       "new_url": "/experiences/fly-fishing-patagonia",
       "domain": "www.flyways.com",
@@ -304,6 +624,150 @@
       "status": 301,
       "pattern": false,
       "notes": "NUEVO — ver nota en /lodges/la-caridad."
+    },
+    {
+      "old_url": "/chile.html",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "Confirmado por el cliente (Excel 'Mapa de redirecciones', dic-2026). Página en español con la promo para residentes chilenos; sin equivalente. Sin esta regla caía en /:slug.html → /chile (404)."
+    },
+    {
+      "old_url": "/united-kingdom.html",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear flyways.com en vivo: no figuraba en el Excel. Destino por analogía con reglas confirmadas — validar con el cliente. Página promo para cazadores del Reino Unido (200 en vivo, linkeada desde trip-planning.html); mismo criterio que /chile.html."
+    },
+    {
+      "old_url": "/special-posta-all-inclusive.html",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear flyways.com en vivo: no figuraba en el Excel. Destino por analogía con reglas confirmadas — validar con el cliente. Promo all inclusive de Posta del Norte (200 en vivo, linkeada desde el newsletter de marzo 2018)."
+    },
+    {
+      "old_url": "/loyalty-reward.html",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026 tras rastrear flyways.com en vivo: no figuraba en el Excel. Destino por analogía con reglas confirmadas — validar con el cliente. Programa de fidelidad para clientes recurrentes (200 en vivo, linkeado desde el newsletter de marzo 2018)."
+    },
+    {
+      "old_url": "/trip-planning",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /trip-planning.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/book-now",
+      "new_url": "/schedule-a-call",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /book-now.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/photos",
+      "new_url": "/gallery/photo",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /photos.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/videos",
+      "new_url": "/gallery/video",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /videos.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/other-activities",
+      "new_url": "/experiences/beyond-the-hunt",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /other-activities.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/reviews",
+      "new_url": "/",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /reviews.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/about-us",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /about-us.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/articles",
+      "new_url": "/experiences/dove-hunting-cordoba",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /articles.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/newsletter",
+      "new_url": "/why-flyways/newsletter",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /newsletter.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/blog",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /blog.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/chile",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /chile.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/united-kingdom",
+      "new_url": "/plan-your-trip",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /united-kingdom.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/special-posta-all-inclusive",
+      "new_url": "/lodges/posta-del-norte",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /special-posta-all-inclusive.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
+    },
+    {
+      "old_url": "/loyalty-reward",
+      "new_url": "/why-flyways",
+      "domain": "www.flyways.com",
+      "status": 301,
+      "pattern": false,
+      "notes": "AGREGADO dic-2026: alias sin extensión de /loyalty-reward.html (WordPress lo resolvía con 301 a la versión .html, así que puede haber links externos). Mismo destino que la versión .html; en el sitio nuevo daba 404."
     },
     {
       "old_url": "/:slug.html",

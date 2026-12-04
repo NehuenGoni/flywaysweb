@@ -12,11 +12,27 @@ import redirectsMap from "./docs/seo-migration/redirects-map.json";
  * clásicos vía redirects()). Google trata 308 como equivalente a un 301
  * permanente para efectos de indexación y transferencia de link equity.
  */
+const CANONICAL_ORIGIN = "https://www.flyways.com";
+const LANDINGS_HOST = "landings.flyways.com";
+
 function generateRedirects(): Redirect[] {
   // El orden del array se preserva: las reglas exactas del JSON van antes
   // que los wildcards (`pattern: true`), así que un catch-all nunca gana
-  // sobre una regla específica más arriba en la lista.
-  return redirectsMap.redirects.map(({ old_url, new_url, domain }) => {
+  // sobre una regla específica más arriba en la lista. El bloque de
+  // landings va primero porque termina en su propio catch-all `/:path*`:
+  // así ninguna regla de www dispara para un request del subdominio.
+  const entries = [
+    ...redirectsMap.redirects.filter((r) => r.domain === LANDINGS_HOST),
+    ...redirectsMap.redirects.filter((r) => r.domain !== LANDINGS_HOST),
+  ];
+
+  return entries.map(({ old_url, new_url, domain }) => {
+    if (old_url !== "/" && old_url.endsWith("/")) {
+      // Next quita la barra final (308) antes de evaluar redirects(): un
+      // source con "/" final nunca matchea y la URL termina en 404.
+      throw new Error(`redirects-map.json: source con barra final: ${old_url}`);
+    }
+
     const redirect: Redirect = {
       source: old_url,
       destination: new_url,
@@ -25,9 +41,12 @@ function generateRedirects(): Redirect[] {
 
     // Las entradas del subdominio viejo sólo deben aplicar cuando el request
     // llega con ese Host — requiere que landings.flyways.com esté agregado
-    // como dominio en el hosting apuntando a este mismo deployment.
-    if (domain === "landings.flyways.com") {
-      redirect.has = [{ type: "host", value: "landings.flyways.com" }];
+    // como dominio en el hosting apuntando a este mismo deployment. El
+    // destino tiene que ser absoluto: uno relativo deja al usuario en
+    // landings.flyways.com sirviendo el sitio nuevo (contenido duplicado).
+    if (domain === LANDINGS_HOST) {
+      redirect.has = [{ type: "host", value: LANDINGS_HOST }];
+      redirect.destination = `${CANONICAL_ORIGIN}${new_url}`;
     }
 
     return redirect;

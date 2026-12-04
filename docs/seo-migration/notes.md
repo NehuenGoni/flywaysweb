@@ -25,6 +25,28 @@ en `redirects-map.json` son la mejor aproximación temática disponible, no un 1
   página temática más cercana en vez de un fallback genérico a home, para conservar la mayor relevancia
   posible ante Google.
 
+## Cierre de pendientes del Excel (dic-2026)
+
+- Todas las filas "A confirmar" del Excel (`entregables/Flyways - Mapa de redirecciones.xlsx`) fueron
+  confirmadas por el cliente e implementadas, incluidas las propuestas de destino más específico para los
+  posts que estaban "Cubiertos por regla general".
+- Los 3 PDFs de artículos se conservan en la misma URL: copiados a `public/wp-content/uploads/2016/...`
+  (sin redirect).
+- Se rastreó flyways.com y landings.flyways.com en vivo: aparecieron URLs con 200 que no estaban en el
+  Excel (10 newsletters en subcarpetas, 5 landings `/wingshooting/*`, `schedule-call` y `thank-you` de cada
+  landing, `/united-kingdom.html`, `/special-posta-all-inclusive.html`, `/loyalty-reward.html`, paginación
+  del blog, variantes sin `.html`). Todas cubiertas; sus entradas dicen "AGREGADO dic-2026" en `notes` y
+  son las que conviene validar con el cliente.
+- Reglas de mantenimiento (las hace cumplir `next.config.ts`):
+  - **Nunca un `old_url` con barra final**: Next quita la `/` final antes de evaluar redirects, así que la
+    regla nunca matchea (`/flyways-orvis-endorsement/` y `/calendar/` daban 404 por esto). El build falla
+    si aparece una.
+  - **Destinos de landings son absolutos** a `https://www.flyways.com`: con destino relativo el usuario
+    quedaba en `landings.flyways.com` viendo el sitio nuevo. Además ese bloque se evalúa primero y termina
+    en un catch-all `/:path*` → home, para que el subdominio nunca sirva páginas propias.
+- Verificación: las 116 URLs (Excel + rastreo en vivo) se probaron contra el server local simulando el
+  Host real; todas terminan en 200 sobre `www.flyways.com` con el destino esperado.
+
 ## 308 vs. 301
 
 Next.js `redirects()` no emite 301/302 clásicos: `permanent: true` → 308, `permanent: false` → 307.
@@ -37,9 +59,8 @@ equity). El campo `"status": 301` en el JSON es documental para el equipo de ana
    dominio en el hosting). Los redirects con `domain: "landings.flyways.com"` usan `has: [{type: "host"}]`
    y sólo disparan si el request llega con ese Host — si el subdominio no está enrutado a esta app, esas
    reglas nunca se ejecutan y esas URLs devolverían lo que sirva la infraestructura vieja (o 404).
-2. **PDF de tarifas de Posta del Norte**: el redirect de `/wp-content/uploads/2022/12/Posta-del-Norte-Prices-2023.pdf`
-   apunta a `/docs/posta-del-norte-prices-2023.pdf`. Ese archivo todavía no existe en `public/docs/` —
-   subirlo antes del deploy o el redirect termina en un 404.
+2. ~~PDF de tarifas de Posta del Norte~~ — resuelto (dic-2026): `/wp-content/uploads/2022/12/Posta-del-Norte-Prices-2023.pdf`
+   redirige a `/rates` (los precios 2023 estaban desactualizados; no se publica el PDF).
 3. **GTM**: ya se maneja vía `NEXT_PUBLIC_GTM_ID` en `layout.tsx` — no hace falta hardcodear el ID viejo
    del sitio en WordPress. Confirmar que la agencia entregue el ID real (ver memoria de arquitectura de
    analítica del proyecto).
