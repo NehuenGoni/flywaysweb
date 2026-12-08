@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Gallery } from "@/components/media/Gallery";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { galleryPhotoGroups } from "@/content/media";
+import { galleryHero, galleryPhotos } from "@/content/media";
 
 export const metadata: Metadata = pageMetadata({
   title: "Photo Gallery",
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function GalleryPhotoPage() {
-  const groups = galleryPhotoGroups();
+  const photos = galleryPhotos();
 
   return (
     <>
@@ -22,18 +22,17 @@ export default function GalleryPhotoPage() {
         eyebrow="Gallery"
         title="Photo Gallery"
         subhead="The field, the hunt and the table — a look at a FlyWays trip."
-        image={groups[0]?.photos[0]}
+        image={galleryHero()}
       />
 
-      {groups.map((group, i) => (
-        <Section
-          key={group.experienceSlug}
-          id={group.experienceSlug}
-          tone={i % 2 === 0 ? "paper" : "paperDim"}
-        >
-          <Gallery photos={group.photos} eyebrow="Gallery" heading={group.label} />
-        </Section>
-      ))}
+      <Section tone="paper">
+        <Gallery
+          photos={photos}
+          eyebrow="Gallery"
+          heading="Dove, mixed bag, big game and fly fishing"
+          initial={12}
+        />
+      </Section>
 
       <CtaBand heading="Ready to see it in person?" />
     </>

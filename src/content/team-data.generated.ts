@@ -79,9 +79,9 @@ export const teamPhotos: TeamPhoto[] = [
     "name": "Mili Recalde",
     "role": "Sales & Operations",
     "color": true,
-    "width": 763,
-    "height": 954,
-    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdIKnBuXvlS0TPgZfAAPXVIYElF/YROulxLavQNp/AcQCqgaCZdULLwYsmeO1dC9YDq/0b2+JC8z+tcZfdXhZkFP4ZDRrRrU2vSmQXW996ZS/W8ThqfJl8WXf1s/h/22QAsgmmzJv3mcJhBpAA"
+    "width": 960,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYgC06BN4gQ5gPewA9dUhgSUX9hE6qfHtbxzag97nC4BIjD/T9LT8bSNABgn4RIq2Wz/0F7bwQwUB8H5kzQjvKc3fCguLe1RH+du2cm196PuundIovvasxmRIVo5FjLnpRQLAAAA="
   },
   {
     "order": 8,

@@ -150,40 +150,91 @@ export function withLodgeMedia(lodge: Lodge): Lodge {
 /* ── Photo Gallery (/gallery/photo) ──────────────────────────────────────── */
 
 /**
- * Fotos "de experiencia" para la galería general: campo, caza, servicio y
- * comida. Las de habitaciones/casas (the-lodging) quedan afuera porque ya
- * se ven en cada página de lodge. Agrupadas por experiencia, en el orden
- * del menú.
+ * Fotos propias de la galería general, entregadas por el cliente aparte de
+ * las de cada lodge (Blob: experiences/gallery/). Se excluyeron las que ya se
+ * usan en páginas de lodge o programa, para no repetirlas. Una sola galería,
+ * sin secciones: la carpeta no venía separada por experiencia. El orden está
+ * curado para alternar experiencias; la primera también es el fondo del hero.
  */
-const galleryGroups: { experienceSlug: string; label: string; folder: string; sections?: string[] }[] = [
-  { experienceSlug: "dove-hunting-cordoba", label: "Dove Hunting", folder: "dove-hunting-cordoba", sections: ["the-shooting", "the-service"] },
-  { experienceSlug: "mixed-bag", label: "Mixed Bag", folder: "mixed-bag", sections: ["the-shooting", "the-service"] },
-  { experienceSlug: "big-game", label: "Big Game", folder: "big-game", sections: ["the-hunting", "the-service"] },
-  // Los programas de pesca no traen subcarpetas por sección: van todas menos las de habitaciones.
-  { experienceSlug: "fly-fishing-patagonia", label: "Fly Fishing", folder: "patagonia-fly-fishing" },
+const galleryPhotoList: [path: string, alt: string][] = [
+  ["gallery/mf-2009-122-320.webp", "Flock of eared doves in flight"],
+  ["gallery/dsc-0027.webp", "Shooting doves over a sunflower field"],
+  ["gallery/9.webp", "Hunter with his red stag trophy in the grass"],
+  ["gallery/hooke-tecka-90.webp", "Angler holding a trout"],
+  ["gallery/buenos-aires-mixed-bag-1-5.webp", "Two hunters with their ducks at sunset by the marsh"],
+  ["gallery/8c9a1761-hdr.webp", "Lodge living room with leather sofas"],
+  ["gallery/dsc-0058.webp", "Hunter shooting from the edge of the field"],
+  ["gallery/05-im-2009-067-2739.webp", "Blackbuck antelope running"],
+  ["gallery/hooke-tecka-50.webp", "Anglers on a mountain lake below snowy peaks"],
+  ["gallery/es-067.webp", "Dessert served at dinner"],
+  ["gallery/img-1128.webp", "Young hunter with her red stag"],
+  ["gallery/dji-0420.webp", "Fishing lodge on a Patagonian lake"],
+  ["gallery/buenos-aires-mixed-bag-1-51.webp", "Pointer dog with its handler"],
+  ["gallery/mf-035-2018-55.webp", "Hunter shooting with his loader at his side"],
+  ["gallery/7.webp", "Two hunters carrying a red stag's antlers across a field"],
+  ["gallery/dsc-0294.webp", "Fly fisherman wading a fast river"],
+  ["gallery/a7303709.webp", "Dinner around the lodge's dining table"],
+  ["gallery/mf-2008-129-0017.webp", "Cattle and doves over a Córdoba field"],
+  ["gallery/07-im-2009-067-3204.webp", "Hunters walking out with their rifles"],
+  ["gallery/img-7192.webp", "Riverside lunch on a float trip"],
+  ["gallery/pmg08470.webp", "Two hunters shooting in a green field"],
+  ["gallery/img-6989.webp", "Hunter with a red stag trophy"],
+  ["gallery/sp17535.webp", "Lodge exterior seen from the garden"],
+  ["gallery/img-2810.webp", "Hunter shooting over sunflowers"],
+  ["gallery/03-im-2009-050-0660.webp", "Blackbuck herd on the plains at dusk"],
+  ["gallery/buenos-aires-mixed-bag-1-29.webp", "Three hunters with the day's duck bag by the lagoon"],
+  ["gallery/edward-balsavage-2.webp", "Guests arriving at the lodge"],
+  ["gallery/edward-balsavage-23.webp", "Hunter firing a shotgun"],
+  ["gallery/04-im-2009-067-1901.webp", "Hunter kneeling with his big game trophy"],
+  ["gallery/8c9a9383.webp", "Lodge exterior and gardens"],
+  ["gallery/dsc-6683.webp", "Hunters shooting doves at the edge of the brush"],
+  ["gallery/08-im-2009-050-0072.webp", "Hunter glassing the plains with binoculars"],
+  ["gallery/dsc-0014.webp", "Field lunch in the shade of the trees"],
+  ["gallery/dji-20260329125805-0013-d.webp", "Aerial view of a riverside camp"],
+  ["gallery/dsc-6748.webp", "Two young hunters at lunch"],
+  ["gallery/img-7105.webp", "Hunter with a water buffalo trophy"],
+  ["gallery/es-070.webp", "Lodge pool and gardens"],
+  ["gallery/chanares-32.webp", "Hunter shooting from the reeds next to his guide"],
+  ["gallery/pmg09523.webp", "Guest horseback riding"],
+  ["gallery/a7303751.webp", "Hunter and guide sharing a laugh in the field"],
+  ["gallery/09-im-2009-050-0407.webp", "Hunters with their big game trophy on the plains"],
+  ["gallery/dsc05478.webp", "Field lunch tent set up in the brush"],
+  ["gallery/mf-2009-113-63.webp", "Thousands of doves rising from the field"],
+  ["gallery/02-im-2009-050-0274.webp", "Two hunters walking the grassland hills"],
+  ["gallery/8c9a1836-hdr.webp", "Lodge bar and dining room"],
+  ["gallery/img-8582.webp", "Upland hunter in the grasslands"],
+  ["gallery/dsc-5909.webp", "Group photo of hunters and guides"],
+  ["gallery/sp17769.webp", "Lunch on the lodge's covered terrace"],
+  ["gallery/pmg00333.webp", "Detail of an engraved over-and-under shotgun"],
+  ["gallery/01-im-2009-050-0154.webp", "Hunters in the field at sunset"],
+  ["gallery/dsc09612.webp", "Van on a dirt road through the hills"],
+  ["gallery/es-012.webp", "Guests relaxing on the lodge lawn"],
+  ["gallery/sierra-brava-2014-64.webp", "Doves over the hills of Córdoba"],
+  ["gallery/sp17680.webp", "Guest bedroom with twin beds"],
+  ["gallery/8c9a1333.webp", "Dove counter in a hunter's hand"],
+  ["gallery/lch02102019drone-30.webp", "Aerial view of an estancia in the hills"],
+  ["gallery/mf-005-2024-10-2-hdr.webp", "Lodge pool and quincho"],
+  ["gallery/dsc-0227.webp", "Hammocks in the shade for an afternoon siesta"],
+  ["gallery/group-cronin-237.webp", "Hunting group in front of the lodge"],
+  ["gallery/mf-038-2022-582-hdr.webp", "Lodge study and dining room"],
+  ["gallery/mf-2011-069-1180-2.webp", "Clouds of doves over the fields"],
+  ["gallery/lch02232019-834.webp", "Guests relaxing on the lodge patio"],
+  ["gallery/mf-038-2022-570-hdr.webp", "Lodge bedroom with twin beds"],
+  ["gallery/mf-005-2024-252-hdr.webp", "Lodge bar and wine cellar"],
+  ["gallery/0020.webp", "Dove hunter in a sunflower field"],
 ];
 
-export interface PhotoGroup {
-  experienceSlug: string;
-  label: string;
-  photos: MediaRef[];
+export function galleryPhotos(): MediaRef[] {
+  return galleryPhotoList.map(([path, alt]) => ref(path, alt));
 }
 
-export function galleryPhotoGroups(): PhotoGroup[] {
-  return galleryGroups
-    .map(({ experienceSlug, label, folder, sections }) => {
-      const paths = photosIn(folder).filter((p) =>
-        sections
-          ? sections.some((s) => p.includes(`/${s}/`))
-          : !/bedroom/i.test(p),
-      );
-      return {
-        experienceSlug,
-        label,
-        photos: paths.map((p, i) => ref(p, `${label} — photo ${i + 1}`)),
-      };
-    })
-    .filter((g) => g.photos.length > 0);
+/**
+ * Fondo del hero de la galería: una panorámica (palomas sobre las sierras),
+ * porque el hero es una franja ancha y una foto cerrada se ve ampliada y
+ * desenfocada. No es la primera de la grilla, para no abrir con la misma foto.
+ */
+export function galleryHero(): MediaRef {
+  return ref("gallery/sierra-brava-2014-64.webp", "Doves over the hills of Córdoba");
 }
 
 /* ── Programas de pesca ──────────────────────────────────────────────────── */
