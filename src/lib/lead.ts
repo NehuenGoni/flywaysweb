@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ATTRIBUTION_KEYS, type Attribution } from "@/lib/attribution";
 
 /**
  * Three lead form shapes, one pipeline. `variant` selects which one a
@@ -24,6 +25,14 @@ const shared = {
   // absent/unverifiable tokens are logged but don't block submission while
   // NEXT_PUBLIC_RECAPTCHA_SITE_KEY is unset (see /api/lead).
   recaptchaToken: z.string().optional(),
+  // Origen de la visita (UTM / gclid / fbclid) — ver src/lib/attribution.ts.
+  attribution: z
+    .object(
+      Object.fromEntries(
+        ATTRIBUTION_KEYS.map((key) => [key, z.string().max(200).optional()]),
+      ) as Record<(typeof ATTRIBUTION_KEYS)[number], z.ZodOptional<z.ZodString>>,
+    )
+    .optional(),
 };
 
 /**
@@ -117,6 +126,8 @@ export type NormalizedLead = {
   isNewsletterSignup?: boolean;
   /** True only when the person checked the SMS opt-in box. */
   smsConsent?: boolean;
+  /** UTM / click IDs de la visita, si los trajo. */
+  attribution?: Attribution;
   /** Human-readable free text — trip context, consent, everything that
    *  doesn't map to a first-class CRM field. */
   description: string;
@@ -132,8 +143,26 @@ function smsConsentLine(consent: boolean | undefined, source: string | undefined
   return `SMS consent: Yes — checked the opt-in box${where} at ${new Date().toISOString()}. Text agreed to: "${SMS_CONSENT_TEXT}"`;
 }
 
+/** Línea de origen para la descripción del lead, o null si no hay UTM. */
+function attributionLine(attribution: Attribution | undefined): string | null {
+  const parts = ATTRIBUTION_KEYS.filter((key) => attribution?.[key]).map(
+    (key) => `${key}=${attribution![key]}`,
+  );
+  return parts.length ? `Visit origin: ${parts.join(", ")}` : null;
+}
+
 /** Collapse any variant into one shape for delivery (Odoo / logs). */
 export function normalizeLead(lead: LeadInput): NormalizedLead {
+  const normalized = normalizeVariant(lead);
+  const origin = attributionLine(lead.attribution);
+  return {
+    ...normalized,
+    attribution: lead.attribution,
+    description: origin ? `${normalized.description}\n${origin}` : normalized.description,
+  };
+}
+
+function normalizeVariant(lead: LeadInput): NormalizedLead {
   if (lead.variant === "compact") {
     const lines = [
       "Submitted via the short contact form.",

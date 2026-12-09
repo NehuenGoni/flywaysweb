@@ -5,6 +5,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
+import { getAttribution } from "@/lib/attribution";
 import {
   leadCompactSchema,
   leadFullSchema,
@@ -67,11 +68,12 @@ export function LeadForm({
 /** How long the newsletter success message stays up before onSuccess fires. */
 const SUCCESS_AUTOCLOSE_MS = 3000;
 
-async function postLead(payload: unknown) {
+async function postLead(payload: object) {
   const res = await fetch("/api/lead", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    // Suma el origen de la visita (UTM / gclid / fbclid), si hay uno guardado.
+    body: JSON.stringify({ ...payload, attribution: getAttribution() }),
   });
   if (!res.ok) throw new Error("Request failed");
 }

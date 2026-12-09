@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { LeadPopup } from "@/components/contact/LeadPopup";
 import { ScheduleCallProvider } from "@/components/contact/ScheduleCallContext";
 import { ScheduleCallModal } from "@/components/contact/ScheduleCallModal";
+import { SharpSpringTracker } from "@/components/analytics/SharpSpringTracker";
 import { siteConfig } from "@/data/site";
 import { sharedOpenGraph } from "@/lib/metadata";
 import "./globals.css";
@@ -74,6 +75,8 @@ export default function RootLayout({
           <LeadPopup />
           <ScheduleCallModal />
         </ScheduleCallProvider>
+        {/* Origen de las consultas para Constant Contact → Odoo. */}
+        <SharpSpringTracker />
       </body>
     </html>
   );

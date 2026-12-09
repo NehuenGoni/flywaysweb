@@ -1,4 +1,11 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import {
+  formForVariant,
+  isConstantContactConfigured,
+  sendToConstantContact,
+} from "@/lib/constant-contact";
+import { SS_TRACKING_COOKIE } from "@/lib/sharpspring";
 import { leadSchema, normalizeLead } from "@/lib/lead";
 import { createOdooLead, isOdooConfigured } from "@/lib/odoo";
 import { verifyRecaptcha } from "@/lib/recaptcha";
@@ -8,9 +15,13 @@ import { isRateLimited, clientIp } from "@/lib/rate-limit";
  * Single lead endpoint for all form variants (compact, full, newsletter).
  *
  * Validates, rate-limits, drops bot submissions (honeypot + reCAPTCHA when
- * configured), then delivers the lead to Odoo (crm.lead) when ODOO_* env
- * vars are configured. Without them it just logs server-side, so the site
- * works end-to-end in dev/preview before the client hands over credentials.
+ * configured), then delivers the lead:
+ *  1. To Constant Contact Lead Gen & CRM (SS_FORM_* env vars), which syncs
+ *     it to Odoo with its visit origin — see src/lib/constant-contact.ts.
+ *  2. Directly to Odoo (ODOO_* env vars) only as a fallback when (1) isn't
+ *     configured or fails, or always with LEAD_ODOO_DIRECT=always.
+ * With neither configured it just logs server-side, so the site works
+ * end-to-end in dev/preview before the client hands over credentials.
  */
 export async function POST(request: Request) {
   const ip = clientIp(request);
@@ -46,8 +57,30 @@ export async function POST(request: Request) {
 
   const lead = normalizeLead(parsed.data);
 
+  // 1) Constant Contact Lead Gen & CRM: camino principal. La plataforma pasa
+  //    el contacto a Odoo con su origen.
+  let deliveredToConstantContact = false;
+  if (isConstantContactConfigured(formForVariant(parsed.data.variant))) {
+    const trackingId = (await cookies()).get(SS_TRACKING_COOKIE)?.value;
+    try {
+      await sendToConstantContact(parsed.data, trackingId);
+      deliveredToConstantContact = true;
+    } catch (err) {
+      console.error("[lead] Constant Contact delivery failed, falling back to Odoo", err);
+    }
+  }
+
+  // 2) Odoo directo: respaldo si Constant Contact no está configurado o
+  //    falló, o siempre con LEAD_ODOO_DIRECT=always (ojo: duplica el lead
+  //    que después llega desde Constant Contact).
+  const odooAlways = process.env.LEAD_ODOO_DIRECT === "always";
+  if (deliveredToConstantContact && !odooAlways) {
+    return NextResponse.json({ ok: true });
+  }
+
   if (!isOdooConfigured()) {
-    console.info("[lead] new enquiry (Odoo not configured, logging only)", lead);
+    if (deliveredToConstantContact) return NextResponse.json({ ok: true });
+    console.info("[lead] new enquiry (no delivery configured, logging only)", lead);
     return NextResponse.json({ ok: true });
   }
 
@@ -55,6 +88,7 @@ export async function POST(request: Request) {
     await createOdooLead(lead);
   } catch (err) {
     console.error("[lead] failed to create Odoo lead", err);
+    if (deliveredToConstantContact) return NextResponse.json({ ok: true });
     return NextResponse.json({ error: "Delivery failed" }, { status: 502 });
   }
 
