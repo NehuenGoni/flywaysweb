@@ -2,8 +2,10 @@
  * reCAPTCHA v3 server-side verification. Degrades the same way Odoo does:
  * without RECAPTCHA_SECRET_KEY configured, verification is skipped (logged,
  * not blocked) so the form works end-to-end before the client hands over
- * keys. The only anti-spam that's active today is the honeypot in
- * src/lib/lead.ts.
+ * keys. With it configured, a submission without a valid token is rejected.
+ * The token comes from src/lib/recaptcha-client.ts (action "lead").
+ * Always active alongside it: the honeypot (src/lib/lead.ts) and the per-IP
+ * rate limit (src/lib/rate-limit.ts).
  */
 
 export function isRecaptchaConfigured(): boolean {
@@ -24,9 +26,10 @@ export async function verifyRecaptcha(token: string | undefined): Promise<boolea
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return false;
-    const body = (await res.json()) as { success: boolean; score?: number };
+    const body = (await res.json()) as { success: boolean; score?: number; action?: string };
     // v3 returns a 0–1 score; 0.5 is Google's own suggested default threshold.
-    return body.success && (body.score ?? 1) >= 0.5;
+    // The action must match the one the form requested (no token reuse).
+    return body.success && (body.score ?? 1) >= 0.5 && (!body.action || body.action === "lead");
   } catch {
     // Network/timeout failure shouldn't block a genuine lead.
     return true;

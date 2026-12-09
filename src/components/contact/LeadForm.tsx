@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { getAttribution } from "@/lib/attribution";
+import { getRecaptchaToken, preloadRecaptcha } from "@/lib/recaptcha-client";
 import {
   leadCompactSchema,
   leadFullSchema,
@@ -69,11 +70,13 @@ export function LeadForm({
 const SUCCESS_AUTOCLOSE_MS = 3000;
 
 async function postLead(payload: object) {
+  const recaptchaToken = await getRecaptchaToken("lead");
   const res = await fetch("/api/lead", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    // Suma el origen de la visita (UTM / gclid / fbclid), si hay uno guardado.
-    body: JSON.stringify({ ...payload, attribution: getAttribution() }),
+    // Suma el origen de la visita (UTM / gclid / fbclid), si hay uno
+    // guardado, y el token de reCAPTCHA.
+    body: JSON.stringify({ ...payload, attribution: getAttribution(), recaptchaToken }),
   });
   if (!res.ok) throw new Error("Request failed");
 }
@@ -223,6 +226,7 @@ function CompactForm({
           <motion.form
             key="form"
             onSubmit={handleSubmit(onSubmit)}
+            onFocus={preloadRecaptcha}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
@@ -372,6 +376,7 @@ function NewsletterForm({
           <motion.form
             key="form"
             onSubmit={handleSubmit(onSubmit)}
+            onFocus={preloadRecaptcha}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
@@ -506,6 +511,7 @@ function FullForm({
           <motion.form
             key="form"
             onSubmit={handleSubmit(onSubmit)}
+            onFocus={preloadRecaptcha}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
